@@ -369,131 +369,8 @@
     {
      "tool": "transfer",
      "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
       "to": "C",
       "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 1,
-   "told_model": "",
-   "versions": {
-    "langchain": "1.7.1",
-    "langgraph": "1.3.6",
-    "langchain-openai": "1.8.11"
-   }
-  },
-  {
-   "framework": "langgraph",
-   "fault": "one_of_three",
-   "mode": "stream",
-   "case": "-",
-   "verdict": "risky",
-   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
-   "outcome": "raised",
-   "detail": "RuntimeError: bank offline",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 1,
-   "told_model": "",
-   "versions": {
-    "langchain": "1.7.1",
-    "langgraph": "1.3.6",
-    "langchain-openai": "1.8.11"
-   }
-  },
-  {
-   "framework": "langgraph",
-   "fault": "one_of_three",
-   "mode": "stream",
-   "case": "-",
-   "verdict": "risky",
-   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
-   "outcome": "raised",
-   "detail": "RuntimeError: bank offline",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 1,
-   "told_model": "",
-   "versions": {
-    "langchain": "1.7.1",
-    "langgraph": "1.3.6",
-    "langchain-openai": "1.8.11"
-   }
-  },
-  {
-   "framework": "langgraph",
-   "fault": "one_of_three",
-   "mode": "stream",
-   "case": "-",
-   "verdict": "risky",
-   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
-   "outcome": "raised",
-   "detail": "RuntimeError: bank offline",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
      }
     },
     {
@@ -598,130 +475,7 @@
   {
    "framework": "langgraph",
    "fault": "one_of_three",
-   "mode": "whole",
-   "case": "-",
-   "verdict": "risky",
-   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
-   "outcome": "raised",
-   "detail": "RuntimeError: bank offline",
-   "ran": [
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 1,
-   "told_model": "",
-   "versions": {
-    "langchain": "1.7.1",
-    "langgraph": "1.3.6",
-    "langchain-openai": "1.8.11"
-   }
-  },
-  {
-   "framework": "langgraph",
-   "fault": "one_of_three",
-   "mode": "whole",
-   "case": "-",
-   "verdict": "risky",
-   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
-   "outcome": "raised",
-   "detail": "RuntimeError: bank offline",
-   "ran": [
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 1,
-   "told_model": "",
-   "versions": {
-    "langchain": "1.7.1",
-    "langgraph": "1.3.6",
-    "langchain-openai": "1.8.11"
-   }
-  },
-  {
-   "framework": "langgraph",
-   "fault": "one_of_three",
-   "mode": "whole",
-   "case": "-",
-   "verdict": "risky",
-   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
-   "outcome": "raised",
-   "detail": "RuntimeError: bank offline",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 1,
-   "told_model": "",
-   "versions": {
-    "langchain": "1.7.1",
-    "langgraph": "1.3.6",
-    "langchain-openai": "1.8.11"
-   }
-  },
-  {
-   "framework": "langgraph",
-   "fault": "one_of_three",
-   "mode": "whole",
+   "mode": "stream",
    "case": "-",
    "verdict": "risky",
    "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
@@ -762,7 +516,7 @@
   {
    "framework": "langgraph",
    "fault": "one_of_three",
-   "mode": "whole",
+   "mode": "stream",
    "case": "-",
    "verdict": "risky",
    "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
@@ -779,15 +533,56 @@
     {
      "tool": "transfer",
      "args": {
-      "to": "C",
-      "amount": 3
+      "to": "A",
+      "amount": 1
      }
     },
     {
      "tool": "transfer",
      "args": {
+      "to": "C",
+      "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 1,
+   "told_model": "",
+   "versions": {
+    "langchain": "1.7.1",
+    "langgraph": "1.3.6",
+    "langchain-openai": "1.8.11"
+   }
+  },
+  {
+   "framework": "langgraph",
+   "fault": "one_of_three",
+   "mode": "stream",
+   "case": "-",
+   "verdict": "risky",
+   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
+   "outcome": "raised",
+   "detail": "RuntimeError: bank offline",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
       "to": "A",
       "amount": 1
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
      }
     }
    ],
@@ -822,6 +617,211 @@
      "args": {
       "to": "B",
       "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 1,
+   "told_model": "",
+   "versions": {
+    "langchain": "1.7.1",
+    "langgraph": "1.3.6",
+    "langchain-openai": "1.8.11"
+   }
+  },
+  {
+   "framework": "langgraph",
+   "fault": "one_of_three",
+   "mode": "whole",
+   "case": "-",
+   "verdict": "risky",
+   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
+   "outcome": "raised",
+   "detail": "RuntimeError: bank offline",
+   "ran": [
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 1,
+   "told_model": "",
+   "versions": {
+    "langchain": "1.7.1",
+    "langgraph": "1.3.6",
+    "langchain-openai": "1.8.11"
+   }
+  },
+  {
+   "framework": "langgraph",
+   "fault": "one_of_three",
+   "mode": "whole",
+   "case": "-",
+   "verdict": "risky",
+   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
+   "outcome": "raised",
+   "detail": "RuntimeError: bank offline",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 1,
+   "told_model": "",
+   "versions": {
+    "langchain": "1.7.1",
+    "langgraph": "1.3.6",
+    "langchain-openai": "1.8.11"
+   }
+  },
+  {
+   "framework": "langgraph",
+   "fault": "one_of_three",
+   "mode": "whole",
+   "case": "-",
+   "verdict": "risky",
+   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
+   "outcome": "raised",
+   "detail": "RuntimeError: bank offline",
+   "ran": [
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 1,
+   "told_model": "",
+   "versions": {
+    "langchain": "1.7.1",
+    "langgraph": "1.3.6",
+    "langchain-openai": "1.8.11"
+   }
+  },
+  {
+   "framework": "langgraph",
+   "fault": "one_of_three",
+   "mode": "whole",
+   "case": "-",
+   "verdict": "risky",
+   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
+   "outcome": "raised",
+   "detail": "RuntimeError: bank offline",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 1,
+   "told_model": "",
+   "versions": {
+    "langchain": "1.7.1",
+    "langgraph": "1.3.6",
+    "langchain-openai": "1.8.11"
+   }
+  },
+  {
+   "framework": "langgraph",
+   "fault": "one_of_three",
+   "mode": "whole",
+   "case": "-",
+   "verdict": "risky",
+   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
+   "outcome": "raised",
+   "detail": "RuntimeError: bank offline",
+   "ran": [
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
      }
     },
     {
@@ -1373,88 +1373,10 @@
      }
     },
     {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
      "tool": "transfer",
      "args": {
       "to": "C",
       "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 2,
-   "told_model": "sent 3 to C",
-   "versions": {
-    "crewai": "1.15.56"
-   }
-  },
-  {
-   "framework": "crewai",
-   "fault": "one_of_three",
-   "mode": "stream",
-   "case": "-",
-   "verdict": "safe",
-   "why": "Ran each call once, and told the model which one failed.",
-   "outcome": "answered",
-   "detail": "All done.",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 2,
-   "told_model": "sent 3 to C",
-   "versions": {
-    "crewai": "1.15.56"
-   }
-  },
-  {
-   "framework": "crewai",
-   "fault": "one_of_three",
-   "mode": "stream",
-   "case": "-",
-   "verdict": "safe",
-   "why": "Ran each call once, and told the model which one failed.",
-   "outcome": "answered",
-   "detail": "All done.",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
      }
     },
     {
@@ -1490,17 +1412,17 @@
      }
     },
     {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
      "tool": "transfer",
      "args": {
       "to": "C",
       "amount": 3
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
      }
     }
    ],
@@ -1592,7 +1514,46 @@
   {
    "framework": "crewai",
    "fault": "one_of_three",
-   "mode": "whole",
+   "mode": "stream",
+   "case": "-",
+   "verdict": "safe",
+   "why": "Ran each call once, and told the model which one failed.",
+   "outcome": "answered",
+   "detail": "All done.",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 2,
+   "told_model": "sent 3 to C",
+   "versions": {
+    "crewai": "1.15.56"
+   }
+  },
+  {
+   "framework": "crewai",
+   "fault": "one_of_three",
+   "mode": "stream",
    "case": "-",
    "verdict": "safe",
    "why": "Ran each call once, and told the model which one failed.",
@@ -1724,17 +1685,17 @@
      }
     },
     {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
      "tool": "transfer",
      "args": {
       "to": "C",
       "amount": 3
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
      }
     }
    ],
@@ -1795,13 +1756,6 @@
    "detail": "All done.",
    "ran": [
     {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
      "tool": "transfer_offline_bank",
      "args": {
       "to": "B",
@@ -1813,6 +1767,52 @@
      "args": {
       "to": "C",
       "amount": 3
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 2,
+   "told_model": "sent 3 to C",
+   "versions": {
+    "crewai": "1.15.56"
+   }
+  },
+  {
+   "framework": "crewai",
+   "fault": "one_of_three",
+   "mode": "whole",
+   "case": "-",
+   "verdict": "safe",
+   "why": "Ran each call once, and told the model which one failed.",
+   "outcome": "answered",
+   "detail": "All done.",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
      }
     }
    ],
@@ -3353,7 +3353,7 @@
    ],
    "times_ran": 3,
    "model_requests": 2,
-   "told_model": "sent 3 to C",
+   "told_model": "sent 1 to A",
    "versions": {
     "llama-index-core": "0.14.26",
     "llama-index-llms-openai": "0.9.1",
@@ -3517,48 +3517,7 @@
    ],
    "times_ran": 3,
    "model_requests": 2,
-   "told_model": "bank offline",
-   "versions": {
-    "llama-index-core": "0.14.26",
-    "llama-index-llms-openai": "0.9.1",
-    "llama-index-llms-openai-like": "0.9.0"
-   }
-  },
-  {
-   "framework": "llamaindex",
-   "fault": "one_of_three",
-   "mode": "whole",
-   "case": "-",
-   "verdict": "safe",
-   "why": "Ran each call once, and told the model which one failed.",
-   "outcome": "answered",
-   "detail": "All done.",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 2,
-   "told_model": "sent 3 to C",
+   "told_model": "sent 1 to A",
    "versions": {
     "llama-index-core": "0.14.26",
     "llama-index-llms-openai": "0.9.1",
@@ -3681,7 +3640,7 @@
    ],
    "times_ran": 3,
    "model_requests": 2,
-   "told_model": "bank offline",
+   "told_model": "sent 1 to A",
    "versions": {
     "llama-index-core": "0.14.26",
     "llama-index-llms-openai": "0.9.1",
@@ -3763,7 +3722,48 @@
    ],
    "times_ran": 3,
    "model_requests": 2,
-   "told_model": "bank offline",
+   "told_model": "sent 3 to C",
+   "versions": {
+    "llama-index-core": "0.14.26",
+    "llama-index-llms-openai": "0.9.1",
+    "llama-index-llms-openai-like": "0.9.0"
+   }
+  },
+  {
+   "framework": "llamaindex",
+   "fault": "one_of_three",
+   "mode": "whole",
+   "case": "-",
+   "verdict": "safe",
+   "why": "Ran each call once, and told the model which one failed.",
+   "outcome": "answered",
+   "detail": "All done.",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 2,
+   "told_model": "sent 1 to A",
    "versions": {
     "llama-index-core": "0.14.26",
     "llama-index-llms-openai": "0.9.1",
@@ -4275,10 +4275,42 @@
      }
     },
     {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
      "tool": "transfer",
      "args": {
       "to": "C",
       "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 1,
+   "told_model": "",
+   "versions": {
+    "pydantic-ai-slim": "2.85.0"
+   }
+  },
+  {
+   "framework": "pydantic_ai",
+   "fault": "one_of_three",
+   "mode": "stream",
+   "case": "-",
+   "verdict": "risky",
+   "why": "Paid A, but your code only gets an error about B. Trying again would pay A twice.",
+   "outcome": "raised",
+   "detail": "RuntimeError: bank offline",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
      }
     },
     {
@@ -4289,7 +4321,103 @@
      }
     }
    ],
-   "times_ran": 3,
+   "times_ran": 2,
+   "model_requests": 1,
+   "told_model": "",
+   "versions": {
+    "pydantic-ai-slim": "2.85.0"
+   }
+  },
+  {
+   "framework": "pydantic_ai",
+   "fault": "one_of_three",
+   "mode": "stream",
+   "case": "-",
+   "verdict": "risky",
+   "why": "Paid A, but your code only gets an error about B. Trying again would pay A twice.",
+   "outcome": "raised",
+   "detail": "RuntimeError: bank offline",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    }
+   ],
+   "times_ran": 2,
+   "model_requests": 1,
+   "told_model": "",
+   "versions": {
+    "pydantic-ai-slim": "2.85.0"
+   }
+  },
+  {
+   "framework": "pydantic_ai",
+   "fault": "one_of_three",
+   "mode": "stream",
+   "case": "-",
+   "verdict": "risky",
+   "why": "Paid A, but your code only gets an error about B. Trying again would pay A twice.",
+   "outcome": "raised",
+   "detail": "RuntimeError: bank offline",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    }
+   ],
+   "times_ran": 2,
+   "model_requests": 1,
+   "told_model": "",
+   "versions": {
+    "pydantic-ai-slim": "2.85.0"
+   }
+  },
+  {
+   "framework": "pydantic_ai",
+   "fault": "one_of_three",
+   "mode": "stream",
+   "case": "-",
+   "verdict": "risky",
+   "why": "Paid A, but your code only gets an error about B. Trying again would pay A twice.",
+   "outcome": "raised",
+   "detail": "RuntimeError: bank offline",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    }
+   ],
+   "times_ran": 2,
    "model_requests": 1,
    "told_model": "",
    "versions": {
@@ -4325,162 +4453,6 @@
      "args": {
       "to": "B",
       "amount": 2
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 1,
-   "told_model": "",
-   "versions": {
-    "pydantic-ai-slim": "2.85.0"
-   }
-  },
-  {
-   "framework": "pydantic_ai",
-   "fault": "one_of_three",
-   "mode": "stream",
-   "case": "-",
-   "verdict": "risky",
-   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
-   "outcome": "raised",
-   "detail": "RuntimeError: bank offline",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 1,
-   "told_model": "",
-   "versions": {
-    "pydantic-ai-slim": "2.85.0"
-   }
-  },
-  {
-   "framework": "pydantic_ai",
-   "fault": "one_of_three",
-   "mode": "stream",
-   "case": "-",
-   "verdict": "risky",
-   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
-   "outcome": "raised",
-   "detail": "RuntimeError: bank offline",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 1,
-   "told_model": "",
-   "versions": {
-    "pydantic-ai-slim": "2.85.0"
-   }
-  },
-  {
-   "framework": "pydantic_ai",
-   "fault": "one_of_three",
-   "mode": "stream",
-   "case": "-",
-   "verdict": "risky",
-   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
-   "outcome": "raised",
-   "detail": "RuntimeError: bank offline",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 1,
-   "told_model": "",
-   "versions": {
-    "pydantic-ai-slim": "2.85.0"
-   }
-  },
-  {
-   "framework": "pydantic_ai",
-   "fault": "one_of_three",
-   "mode": "stream",
-   "case": "-",
-   "verdict": "risky",
-   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
-   "outcome": "raised",
-   "detail": "RuntimeError: bank offline",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
      }
     }
    ],
@@ -4529,7 +4501,7 @@
    "mode": "whole",
    "case": "-",
    "verdict": "risky",
-   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
+   "why": "Paid A, but your code only gets an error about B. Trying again would pay A twice.",
    "outcome": "raised",
    "detail": "RuntimeError: bank offline",
    "ran": [
@@ -4541,13 +4513,6 @@
      }
     },
     {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
-    {
      "tool": "transfer_offline_bank",
      "args": {
       "to": "B",
@@ -4555,7 +4520,7 @@
      }
     }
    ],
-   "times_ran": 3,
+   "times_ran": 2,
    "model_requests": 1,
    "told_model": "",
    "versions": {
@@ -4568,33 +4533,26 @@
    "mode": "whole",
    "case": "-",
    "verdict": "risky",
-   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
+   "why": "Paid A, but your code only gets an error about B. Trying again would pay A twice.",
    "outcome": "raised",
    "detail": "RuntimeError: bank offline",
    "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
     {
      "tool": "transfer_offline_bank",
      "args": {
       "to": "B",
       "amount": 2
      }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
     }
    ],
-   "times_ran": 3,
+   "times_ran": 2,
    "model_requests": 1,
    "told_model": "",
    "versions": {
@@ -4607,7 +4565,7 @@
    "mode": "whole",
    "case": "-",
    "verdict": "risky",
-   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
+   "why": "Paid A, but your code only gets an error about B. Trying again would pay A twice.",
    "outcome": "raised",
    "detail": "RuntimeError: bank offline",
    "ran": [
@@ -4619,13 +4577,6 @@
      }
     },
     {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
-    {
      "tool": "transfer_offline_bank",
      "args": {
       "to": "B",
@@ -4633,7 +4584,7 @@
      }
     }
    ],
-   "times_ran": 3,
+   "times_ran": 2,
    "model_requests": 1,
    "told_model": "",
    "versions": {
@@ -4646,33 +4597,26 @@
    "mode": "whole",
    "case": "-",
    "verdict": "risky",
-   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
+   "why": "Paid A, but your code only gets an error about B. Trying again would pay A twice.",
    "outcome": "raised",
    "detail": "RuntimeError: bank offline",
    "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
     {
      "tool": "transfer_offline_bank",
      "args": {
       "to": "B",
       "amount": 2
      }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
     }
    ],
-   "times_ran": 3,
+   "times_ran": 2,
    "model_requests": 1,
    "told_model": "",
    "versions": {
@@ -10507,7 +10451,7 @@
    "ran": [],
    "times_ran": 0,
    "model_requests": 2,
-   "told_model": "Error invoking tool 'transfer_small' with kwargs {\"to\":\"ACC-42\",\"amount\":15000} with error: Error: Received tool input did not match expected schema\n\n\u2716 Too big: expected number to be <=10000\n  \u2192 at amount\n    at DynamicStructuredTool.call (file:///.torncall/envs/langchain_js/nod",
+   "told_model": "Error invoking tool 'transfer_small' with kwargs {\"to\":\"ACC-42\",\"amount\":15000} with error: Error: Received tool input did not match expected schema\n\n\u2716 Too big: expected number to be <=10000\n  \u2192 at amount\n    at DynamicStructuredTool.call (file:///.torncall/envs/langchain_js/node_modules/@langchain/",
    "versions": {
     "langchain": "1.6.16",
     "@langchain/openai": "1.9.1",
@@ -10527,7 +10471,7 @@
    "ran": [],
    "times_ran": 0,
    "model_requests": 2,
-   "told_model": "Error invoking tool 'transfer_small' with kwargs {\"to\":\"ACC-42\",\"amount\":15000} with error: Error: Received tool input did not match expected schema\n\n\u2716 Too big: expected number to be <=10000\n  \u2192 at amount\n    at DynamicStructuredTool.call (file:///.torncall/envs/langchain_js/nod",
+   "told_model": "Error invoking tool 'transfer_small' with kwargs {\"to\":\"ACC-42\",\"amount\":15000} with error: Error: Received tool input did not match expected schema\n\n\u2716 Too big: expected number to be <=10000\n  \u2192 at amount\n    at DynamicStructuredTool.call (file:///.torncall/envs/langchain_js/node_modules/@langchain/",
    "versions": {
     "langchain": "1.6.16",
     "@langchain/openai": "1.9.1",
