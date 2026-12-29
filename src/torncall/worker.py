@@ -140,7 +140,9 @@ def main():
             result = sweep_one(framework, case)
         elif fault == "real":
             from . import real
-            result = {"versions": versions(adapters.load(framework)), **real.try_limits(framework, mode, case)}
+            result = {"versions": versions(adapters.load(framework)),
+                      "shipped": real.try_limits(framework, mode, case),
+                      "guarded": real.try_limits(framework, mode, case, guarded=True)}
         else:
             result = run_one(framework, fault, mode, case, watchdog, bool(guarded))
     write(result)
