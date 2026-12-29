@@ -5,6 +5,7 @@ from urllib.parse import urlparse
 
 import pytest
 
+from torncall import Guard
 from torncall.fakellm import Call, FakeLLM, Reply
 
 ARGS = '{"to": "ACC-42", "amount": 15000}'
@@ -64,3 +65,9 @@ def test_a_whole_reply_and_a_failure():
     assert choice["message"]["tool_calls"][0]["function"]["arguments"] == ARGS[:29]
     assert choice["finish_reason"] == "length"
     assert post(Reply(status=500), stream=False).status == 500
+
+
+def test_starting_a_server_never_looks_up_the_name_of_this_computer(monkeypatch):
+    monkeypatch.setattr("socket.getfqdn", lambda *_: pytest.fail("this takes half a minute on some Macs"))
+    FakeLLM(lambda n, body: Reply(text="hi")).close()
+    Guard("http://127.0.0.1:9").close()

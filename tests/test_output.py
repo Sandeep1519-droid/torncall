@@ -42,7 +42,7 @@ def test_a_bug_report_script_runs_on_its_own(tmp_path, fault, expected):
     # a stand-in for a framework, so that this test needs no installs: it makes one request and stops
     text = repro.script("openai_agents", fault)
     start = text.index("def run(url")
-    end = text.index("server = ThreadingHTTPServer")
+    end = text.index("server = Server(")
     fake = '''def run(url, tools, prompt, stream):
     import urllib.request
     body = json.dumps({"messages": [{"role": "user", "content": prompt}], "stream": False}).encode()

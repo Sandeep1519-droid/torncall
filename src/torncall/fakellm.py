@@ -8,6 +8,7 @@ framework's own virtual environment.
 import json
 import os
 import socket
+import socketserver
 import struct
 import threading
 from dataclasses import dataclass, field
@@ -51,6 +52,13 @@ class Reply:
         return "length" if self.end == "length" else "tool_calls" if self.calls else "stop"
 
 
+class Server(ThreadingHTTPServer):
+    def server_bind(self):
+        """Skip the name lookup that Python does here. On some Macs it takes half a minute."""
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+
 class FakeLLM:
     """Start it with a script: a function (request_number, request_body) -> Reply."""
 
@@ -58,7 +66,7 @@ class FakeLLM:
         self.script = script
         self.requests: list[dict] = []
         self._lock = threading.Lock()
-        self._server = ThreadingHTTPServer(("127.0.0.1", 0), self._handler())
+        self._server = Server(("127.0.0.1", 0), self._handler())
         self._server.daemon_threads = True
         self.url = f"http://127.0.0.1:{self._server.server_port}/v1"
         threading.Thread(target=self._server.serve_forever, daemon=True).start()

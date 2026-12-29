@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent framework crash tests</title>
+<title>torncall: crash tests for AI agent frameworks</title>
 <meta name="description" content="__HEADLINE__">
+<meta property="og:title" content="torncall: crash tests for AI agent frameworks">
+<meta property="og:description" content="__HEADLINE__">
+<meta property="og:url" content="https://sandeep1519-droid.github.io/torncall/">
+<meta property="og:image" content="https://sandeep1519-droid.github.io/torncall/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23141517'/><path d='M4 11h11v7H4z' fill='%23fff'/><path d='M19 15h9v7h-9z' fill='%23828a94'/><path d='M15 4h4v24h-4z' fill='%23ff4f00'/></svg>">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#fff,#1e2023);--ink:light-dark(#111315,#f1f2f4);--soft:light-dark(#50555c,#a9aeb6);--line:light-dark(#c8ccd2,#383c42);--tear:#ff4f00;--safe:light-dark(#d5efd9,#17391d);--safe-ink:light-dark(#0b6b1a,#7fd68c);--stop:light-dark(#dfe2e6,#2e3237);--stop-ink:light-dark(#50555c,#b3b8c0);--risk:#fbb315;--bad:#d5292b;--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace}
@@ -190,7 +196,9 @@ const explain=()=>{
   document.querySelectorAll('#grid button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===picked));
   const head=`<div><h3><i class="m ${c?c.level:'na'}" style="font-style:normal">${c?sign[c.level]:'–'}</i>${esc(w.name)}: ${esc(f.title)}</h3><p>${esc(f.story)}</p>`;
   if(!c){$('why').innerHTML=head+`</div><p>${esc(w.skip[fid]||'Not tested.')}</p>`;return}
-  const items=c.runs.map(r=>`<li>${esc(r.why)}<small>${mode[r.mode]}${ofcase[r.case]||''}${r.of>r.n?`, ${r.n} of ${r.of} tries`:''}. Your code ${r.outcome==='answered'?(r.detail?'gets the answer “'+esc(r.detail.slice(0,60))+'”':'gets an empty answer'):r.outcome==='raised'?'gets an error: '+esc(r.detail.slice(0,120)):'was still waiting'}.</small></li>`).join('');
+  const got=r=>r.outcome==='answered'?(r.detail?'gets the answer “'+esc(r.detail.slice(0,60))+'”':'gets an empty answer'):r.outcome==='raised'?'gets an error: '+esc(r.detail.slice(0,120)):'was still waiting';
+  const stop=s=>/[.!?]”?$/.test(s)?s:s+'.';
+  const items=c.runs.map(r=>`<li>${esc(r.why)}<small>${mode[r.mode]}${ofcase[r.case]||''}${r.of>r.n?`, ${r.n} of ${r.of} tries`:''}. Your code ${stop(got(r))}</small></li>`).join('');
   const file=w.ts?'repro.ts':'repro.py',run=w.ts?'node repro.ts':'uv run repro.py';
   const cmd=view==='shipped'?`torncall repro ${wid} ${fid} &gt; ${file}\n${run}`:`torncall run --guard --only ${wid} --faults ${fid}`;
   $('why').innerHTML=head+`<code class="cmd">${cmd}</code></div><ul>${items}</ul>`;

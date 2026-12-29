@@ -50,6 +50,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main   # the newest one, in case something was pushed while the tests ran
       - uses: astral-sh/setup-uv@v7
       - run: uv sync --locked --no-dev
       - run: cp results/latest.json results/guarded.json "$RUNNER_TEMP"

@@ -6,7 +6,7 @@ import threading
 import time
 from dataclasses import dataclass
 from datetime import date
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from typing import Annotated
 from urllib.parse import urlparse
 
@@ -14,7 +14,7 @@ import pytest
 from pydantic import BaseModel, Field
 
 from torncall import Guard
-from torncall.fakellm import Call, FakeLLM, Reply
+from torncall.fakellm import Call, FakeLLM, Reply, Server
 from torncall.faults import FAULTS
 from torncall.worker import run_one
 
@@ -83,6 +83,7 @@ def test_text_is_not_held_back():
             pass
 
         def do_POST(self):
+            self.rfile.read(int(self.headers["content-length"]))
             self.send_response(200)
             self.send_header("content-type", "text/event-stream")
             self.end_headers()
@@ -91,7 +92,7 @@ def test_text_is_not_held_back():
                 self.wfile.write(f"data: {json.dumps(event)}\n\n".encode())
                 assert first_half_seen.wait(5)      # only go on once the client has the first word
 
-    server = ThreadingHTTPServer(("127.0.0.1", 0), SlowModel)
+    server = Server(("127.0.0.1", 0), SlowModel)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     with Guard(f"http://127.0.0.1:{server.server_port}/v1") as guard:
         reply = post(guard.url)

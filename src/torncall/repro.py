@@ -71,6 +71,12 @@ class FakeModel(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data.encode())
         self.close_connection = True
+
+
+class Server(ThreadingHTTPServer):
+    def server_bind(self):  # skip a name lookup that takes half a minute on some Macs
+        socketserver.TCPServer.server_bind(self)
+        self.server_port = self.server_address[1]
 '''
 
 
@@ -88,7 +94,8 @@ def script(framework: str, fault_id: str, mode: str | None = None, case: str | N
     run_source = inspect.getsource(adapter.run)
     parts = [
         header(adapter, fault, mode, pins(framework, adapter, "==")),
-        "import json\nimport threading\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\n"
+        "import json\nimport socketserver\nimport threading\n"
+        "from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\n"
         + ("from typing import Annotated\n\nfrom pydantic import Field\n" if traps.transfer_small in tools else ""),
         reply_source(fault_id, case, getattr(adapter, "FINISH_TOOL", None)),
         SERVER.strip() + "\n",
@@ -159,7 +166,7 @@ def reply_source(fault_id: str, case: str, finish_tool: str | None) -> str:
 
 
 def footer(fault_id: str, tools: list, mode: str) -> str:
-    lines = ['server = ThreadingHTTPServer(("127.0.0.1", 0), FakeModel)',
+    lines = ['server = Server(("127.0.0.1", 0), FakeModel)',
              "threading.Thread(target=server.serve_forever, daemon=True).start()",
              'url = f"http://127.0.0.1:{server.server_port}/v1"',
              "try:",

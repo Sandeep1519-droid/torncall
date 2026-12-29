@@ -21,6 +21,7 @@ import functools
 import inspect
 import json
 import logging
+import socketserver
 import threading
 import time
 import typing
@@ -44,6 +45,13 @@ class CutOff(Exception):
     """The model's reply ended before it was complete."""
 
 
+class Server(ThreadingHTTPServer):
+    def server_bind(self):
+        """Skip the name lookup that Python does here. On some Macs it takes half a minute."""
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+
 class Guard:
     def __init__(self, upstream: str, *, retries: int = 4, wait: float = 0.5, max_requests: int | None = 100,
                  port: int = 0):
@@ -51,7 +59,7 @@ class Guard:
         self.max_requests, self.requests = max_requests, 0
         self.ran: dict[str, str | None] = {}            # call -> its result, or None while it is running
         self.lock = threading.Lock()
-        self._server = ThreadingHTTPServer(("127.0.0.1", port), _proxy(self))
+        self._server = Server(("127.0.0.1", port), _proxy(self))
         self._server.daemon_threads = True
         self.url = f"http://127.0.0.1:{self._server.server_port}/v1"
         threading.Thread(target=self._server.serve_forever, args=(0.05,), daemon=True).start()
