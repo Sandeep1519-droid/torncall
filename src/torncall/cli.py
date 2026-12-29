@@ -5,6 +5,7 @@
   torncall run                        run every test and save results/latest.json
   torncall run --guard                the same tests behind the guard; saves results/guarded.json
   torncall sweep                      cut one call after every character and save results/sweep.json
+  torncall real URL                   let a real model write the call; saves results/real.json
   torncall verify                     re-check every red and amber result with a standalone script
   torncall report                     turn the results into site/index.html and the README table
   torncall show crewai api_outage     explain one cell of the scorecard
@@ -18,24 +19,28 @@ import os
 import sys
 from pathlib import Path
 
-from . import adapters, demo, report, repro, runner
+from . import adapters, demo, real, report, repro, runner
 from .faults import FAULTS
 
 LATEST = Path("results/latest.json")
 GUARDED = Path("results/guarded.json")
 SWEEP = Path("results/sweep.json")
+REAL = Path("results/real.json")
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="torncall", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="command", required=True, metavar="COMMAND")
     sub.add_parser("demo")
-    for name in ("setup", "run", "sweep", "verify"):
+    for name in ("setup", "run", "sweep", "verify", "real"):
         s = sub.add_parser(name)
         if name != "verify":
             s.add_argument("--only", help="frameworks, separated by commas", default="")
         if name != "setup":
-            s.add_argument("--jobs", type=int, default=min(4, os.cpu_count() or 2), help="tests to run at once")
+            s.add_argument("--jobs", type=int, default=1 if name == "real" else min(4, os.cpu_count() or 2),
+                           help="tests to run at once")
+        if name == "real":
+            s.add_argument("url", help="a server that speaks the OpenAI protocol, such as http://127.0.0.1:8080/v1")
         if name == "run":
             s.add_argument("--faults", help="faults, separated by commas", default="")
             s.add_argument("--guard", action="store_true", help="put the guard in between, and see what it fixes")
@@ -74,10 +79,15 @@ def main(argv=None):
         results = runner.sweep(pick(a.only, adapters.FRAMEWORKS, adapters.CONTROLS), a.jobs)
         SWEEP.write_text(json.dumps(results) + "\n")
         print(f"saved {SWEEP}")
+    elif a.command == "real":
+        names = runner.present(pick(a.only, adapters.FRAMEWORKS, adapters.CONTROLS))
+        REAL.write_text(json.dumps(real.run(names, a.url.rstrip("/"), a.jobs)) + "\n")
+        print(f"saved {REAL}")
     elif a.command == "verify":
         sys.exit(1 if runner.verify(json.loads(LATEST.read_text()), a.jobs) else 0)
     elif a.command == "report":
-        report.write(*(json.loads(f.read_text(encoding="utf-8")) if f.exists() else None for f in (LATEST, SWEEP, GUARDED)))
+        files = (LATEST, SWEEP, GUARDED, REAL)
+        report.write(*(json.loads(f.read_text(encoding="utf-8")) if f.exists() else None for f in files))
     elif a.command == "diff":
         for line in report.diff(json.loads(a.old.read_text()), json.loads(a.new.read_text())):
             print(f"- {line}")

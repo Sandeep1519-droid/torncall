@@ -3,13 +3,12 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from . import adapters
+from . import adapters, real
 from .faults import FAULTS, LEVELS
 
 HERE = Path(__file__).parent
 SITE = Path("site/index.html")
 README = Path("README.md")
-MARKS = ("<!-- results:start -->", "<!-- results:end -->")
 SYMBOL = {"safe": "✅", "stops": "⏹️", "risky": "⚠️", "unsafe": "❌", "broken": "❔", None: "·"}
 
 
@@ -107,7 +106,31 @@ def cell_data(results: dict) -> dict:
     return out
 
 
-def page_data(results: dict, sweep: dict | None, guarded: dict | None) -> dict:
+def with_real_model(found: dict | None, results: dict) -> dict | None:
+    """What the frameworks did when a real model wrote the call, or None if that has not been tried."""
+    if not found:
+        return None
+    known = [n for n in frameworks(results) if n in found["frameworks"]]
+    shipped, guarded = ({n: real.judge(found["frameworks"][n][way]["tries"]) for n in known}
+                        for way in ("shipped", "guarded"))
+    wrong = [n for n in known if shipped[n] and shipped[n][1]]
+    ran = {n: {t["said"]: t["ran"][0] for t in shipped[n][1]} for n in wrong}
+    texts = [said for said in (ran[wrong[0]] if wrong else ()) if all(said in ran[n] for n in wrong)]
+    alike = {}      # frameworks that did the same share a column
+    for n in wrong:
+        alike.setdefault(json.dumps([ran[n][said] for said in texts]), []).append(n)
+    columns = sorted(alike.values(), key=len, reverse=True)
+    return {
+        "date": found["date"], "model": found["model"], "tested": sum(v is not None for v in shipped.values()),
+        "wrong": len(wrong), "guarded": sum(bool(v and v[1]) for v in guarded.values()),
+        "same": set(wrong) == set(ran_unfinished(results)),
+        "columns": [" and ".join(adapters.load(n).NAME for n in names) for names in columns],
+        "rows": [{"said": said, "deleted": [next(iter(ran[names[0]][said].values()), None) for names in columns]}
+                 for said in texts],
+    }
+
+
+def page_data(results: dict, sweep: dict | None, guarded: dict | None, found: dict | None = None) -> dict:
     def about(n):
         a = adapters.load(n)
         return {"id": n, "name": a.NAME, "version": version(results, n), "ts": hasattr(a, "TYPESCRIPT"),
@@ -120,29 +143,51 @@ def page_data(results: dict, sweep: dict | None, guarded: dict | None) -> dict:
         "shipped": {"cells": cell_data(results), "tests": len(results["runs"]), "bad": bad(results)},
         "guarded": guarded and {"cells": cell_data(guarded), "tests": len(guarded["runs"]), "bad": bad(guarded)},
         "sweep": sweep,
+        "real": with_real_model(found, results),
     }
 
 
-def write(results: dict, sweep: dict | None, guarded: dict | None):
-    data = json.dumps(page_data(results, sweep, guarded), ensure_ascii=False).replace("<", "\\u003c")
+def write(results: dict, sweep: dict | None, guarded: dict | None, found: dict | None = None):
+    data = json.dumps(page_data(results, sweep, guarded, found), ensure_ascii=False).replace("<", "\\u003c")
     page = (HERE / "template.html").read_text(encoding="utf-8")
     SITE.parent.mkdir(exist_ok=True)
     SITE.write_text(page.replace("__DATA__", data).replace("__HEADLINE__", headline(results)), encoding="utf-8")
     print(f"wrote {SITE}")
     if README.exists():
-        text = README.read_text(encoding="utf-8")
-        if all(m in text for m in MARKS):
-            head, rest = text.split(MARKS[0], 1)
-            tail = rest.split(MARKS[1], 1)[1]
-            README.write_text(head + MARKS[0] + "\n" + readme_results(results, guarded) + "\n" + MARKS[1] + tail,
-                              encoding="utf-8")
-            print(f"updated {README}")
+        text, checked = README.read_text(encoding="utf-8"), with_real_model(found, results)
+        text = between(text, "results", readme_results(results, guarded, checked))
+        if checked:
+            text = between(text, "real", readme_real(checked))
+        README.write_text(text, encoding="utf-8")
+        print(f"updated {README}")
 
 
-def readme_results(results: dict, guarded: dict | None) -> str:
+def between(text: str, name: str, new: str) -> str:
+    """Replace what stands between two marks in the README."""
+    start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+    if start not in text or end not in text:
+        return text
+    return text.split(start, 1)[0] + f"{start}\n{new}\n{end}" + text.split(end, 1)[1]
+
+
+def readme_results(results: dict, guarded: dict | None, checked: dict | None) -> str:
     tests = len(results["runs"])
     lines = [f"**{headline(results)}.** {bad(results)} of {tests} tests took a wrong action or left a trap. "
              f"Run on {results['date']}.", "", table(results)]
     if guarded:
         lines += ["", f"**Behind the [guard](#the-fix): {bad(guarded)} of {len(guarded['runs'])}.**"]
+    if checked:
+        lines += ["", f"**With a [real model](#with-a-real-model) that runs out of tokens: {'the same ' * checked['same']}"
+                      f"{checked['wrong']} of {checked['tested']}.**"]
+    return "\n".join(lines)
+
+
+def readme_real(checked: dict) -> str:
+    lines = [f"**{checked['wrong']} of {checked['tested']} frameworks ran the unfinished call"
+             f"{', the same ones as in the table above' * checked['same']}.** Behind the guard, "
+             f"{checked['guarded'] or 'none'} did. Run on {checked['date']} with {checked['model']}."]
+    if checked["rows"]:
+        head = ["The model had written", *(f"{names} deleted" for names in checked["columns"])]
+        body = [[f"`{cell}`" for cell in (row["said"], *row["deleted"])] for row in checked["rows"]]
+        lines += ["", *("| " + " | ".join(row) + " |" for row in (head, ["---"] * len(head), *body))]
     return "\n".join(lines)

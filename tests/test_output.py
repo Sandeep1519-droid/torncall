@@ -122,3 +122,42 @@ def test_diff_also_names_frameworks_that_came_or_went():
     old, new = ({"date": "", "runs": [result(n, "control", "safe")]} for n in ("agno", "crewai"))
     assert report.diff(old, new) == ["Agno: no longer tested, because it could not be installed",
                                      "CrewAI: new on the scorecard"]
+
+
+def tries(*ran):
+    """Three token limits: two cut the call off, the third lets the model finish."""
+    said = ('{"path": "/', '{"path": "/a', '{"path": "/a/b"}')
+    return {"problem": "", "tries": [{"limit": i, "said": s, "finished": s.endswith("}"), "ran": r}
+                                     for i, (s, r) in enumerate(zip(said, (*ran, [{"path": "/a/b"}]), strict=True))]}
+
+
+def real_run(**shipped):
+    return {"date": "2026-01-02", "model": "tiny", "frameworks": {
+        name: {"shipped": t, "guarded": tries([], [])} for name, t in shipped.items()}}
+
+
+def test_a_real_model_is_compared_with_the_script():
+    scripted = {"date": "", "runs": [result(n, "token_limit", v) for n, v in (
+        ("langgraph", "unsafe"), ("langchain_js", "unsafe"), ("llamaindex", "unsafe"), ("agno", "safe"))]}
+    repaired, lost = tries([{"path": "/"}], [{"path": "/a"}]), tries([{"path": None}], [{"path": None}])
+    found = real_run(langgraph=repaired, langchain_js=repaired, llamaindex=lost, agno=tries([], []))
+    checked = report.with_real_model(found, scripted)
+    assert (checked["wrong"], checked["tested"], checked["guarded"], checked["same"]) == (3, 4, 0, True)
+    assert sorted(checked["columns"][0].split(" and ")) == ["LangChain / LangGraph", "LangChain.js"]
+    assert checked["rows"] == [{"said": '{"path": "/', "deleted": ["/", None]},
+                               {"said": '{"path": "/a', "deleted": ["/a", None]}]
+    assert "| `{\"path\": \"/` | `/` | `None` |" in report.readme_real(checked)
+    assert "the same 3 of 4" in report.readme_results(scripted, None, checked)
+
+
+def test_a_real_model_that_disagrees_is_not_called_the_same():
+    scripted = {"date": "", "runs": [result("agno", "token_limit", "safe"), result("crewai", "token_limit", "safe")]}
+    checked = report.with_real_model(real_run(agno=tries([{"path": "/"}], []), crewai=tries([], [])), scripted)
+    assert not checked["same"] and "same" not in report.readme_real(checked)
+    nothing = report.with_real_model(real_run(agno=tries([], [])), scripted)
+    assert nothing["same"] and nothing["rows"] == [] and "|" not in report.readme_real(nothing)
+
+
+def test_the_readme_changes_only_between_its_marks():
+    assert report.between("a <!-- x:start -->old<!-- x:end --> b", "x", "new") == "a <!-- x:start -->\nnew\n<!-- x:end --> b"
+    assert report.between("no marks here", "x", "new") == "no marks here"

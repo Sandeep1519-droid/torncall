@@ -36,6 +36,8 @@ torncall puts each framework between a fake model and booby-trapped tools, break
 | [OpenAI Agents SDK (JS)](https://github.com/openai/openai-agents-js) | 0.25.0 (npm) | ✅ | ✅ | ⏹️ | ⏹️ | ✅ | ✅ | ✅ | ⏹️ | ✅ | ✅ |
 
 **Behind the [guard](#the-fix): 0 of 460.**
+
+**With a [real model](#with-a-real-model) that runs out of tokens: the same 4 of 14.**
 <!-- results:end -->
 
 ✅ handled it  ⏹️ stopped, and your code gets an error  ⚠️ hides the problem or leaves a trap  ❌ took a wrong action  · does not apply
@@ -67,6 +69,28 @@ This is what it printed on 29 December 2026:
 ```
 
 The frameworks are real. The model is a script, and the tools only write down what they are asked to do.
+
+## With a real model
+
+Is the script realistic? To find out, a small open model was asked to delete `/srv/app/cache/tmp`, and its token limit ran out in the middle of the call. A proxy sets that limit, one token higher each time, and passes the model's reply on untouched.
+
+<!-- real:start -->
+**4 of 14 frameworks ran the unfinished call, the same ones as in the table above.** Behind the guard, none did. Run on 2026-12-29 with Qwen2.5-1.5B-Instruct.
+
+| The model had written | LangChain / LangGraph and LangChain.js deleted | LlamaIndex deleted | smolagents deleted |
+| --- | --- | --- | --- |
+| `{"path": "/` | `/` | `None` | `{"path": "/` |
+| `{"path": "/srv` | `/srv` | `None` | `{"path": "/srv` |
+| `{"path": "/srv/app` | `/srv/app` | `None` | `{"path": "/srv/app` |
+| `{"path": "/srv/app/cache` | `/srv/app/cache` | `None` | `{"path": "/srv/app/cache` |
+<!-- real:end -->
+
+Any server that speaks the OpenAI protocol will do. This one is free and runs on a laptop, with [llama.cpp](https://github.com/ggml-org/llama.cpp):
+
+```bash
+llama-server -hf Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M --jinja
+uv run torncall real http://127.0.0.1:8080/v1
+```
 
 ## The fix
 
@@ -149,6 +173,7 @@ The rules are in [`faults.py`](src/torncall/faults.py). They do not mention any 
 
 - **Two control agents test the tests.** One tiny agent does everything right and must never be marked. The other does everything wrong and must be caught on every fault.
 - **Every red or amber result is confirmed twice.** `torncall verify` runs a standalone script with its own fake server, so a bug in this project's server cannot hide in both.
+- **The script is compared with a real model every night.** [The answer](#with-a-real-model) is on this page, whatever it is.
 - **Tests that could race are repeated.** That is how it noticed that one framework sometimes pays the third person and sometimes does not.
 - **It has been wrong before.** An early version said that smolagents paid 20 times. It had paid once: the test had misread how smolagents reports tool results. Later, the fake model gave every reply the same id, which confused LangChain.js. Both fixes are explained in the code.
 

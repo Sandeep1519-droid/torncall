@@ -28,6 +28,15 @@ jobs:
       - run: uv run torncall verify
       - run: uv run torncall run --guard
       - run: uv run torncall sweep
+      # Is the script realistic? A small open model runs on this machine, so asking it costs nothing. If its
+      # download fails, the scorecard keeps the last answer.
+      - name: Let a real model write the call
+        continue-on-error: true
+        run: |
+          docker run -d -p 127.0.0.1:8080:8080 ghcr.io/ggml-org/llama.cpp:server-b13741 \
+            -hf Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M --alias Qwen2.5-1.5B-Instruct --jinja -c 8192
+          curl -sf -o /dev/null --retry 100 --retry-delay 3 --retry-all-errors http://127.0.0.1:8080/health
+          uv run torncall real http://127.0.0.1:8080/v1
       - uses: actions/upload-artifact@v7
         with:
           name: results

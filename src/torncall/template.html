@@ -57,12 +57,16 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 .cuts i{background:var(--stop)}.cuts .bad{background:var(--bad)}.cuts .ok{background:light-dark(#0aac23,#2c9c3f)}
 .key{display:flex;gap:6px 22px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--soft)}
 .key i{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px;background:var(--stop)}
+#real{margin-top:clamp(44px,6vw,76px)}#real table{border-collapse:collapse;margin:0;min-width:600px}#real p{margin:12px 0 20px}
+#real th{height:auto;width:auto;padding:0 20px 10px 0;font-size:15px}#real td{padding:10px 20px 10px 0;border-top:1px solid var(--line);white-space:nowrap;font-size:15px}
+#real td+td{color:light-dark(#b01c1e,#ff8a8b)}
 </style>
 <section class="band" aria-label="Cut the call yourself"><div class="in">
   <div class="tabs" id="tabs"></div>
   <p style="margin-bottom:30px"><strong style="font-weight:500">Drag the orange marker</strong> to choose where the reply is cut. The model meant <code id="meant"></code>.</p>
   <div id="rig"><input type="range" id="cut" min="0" max="30" value="18" aria-label="Where the reply is cut"><div id="strip" aria-hidden="true"></div><div id="rows"></div><div id="line"></div></div>
   <div class="key"><span><i style="background:var(--bad)"></i>a cut here runs the wrong thing</span><span><i style="background:light-dark(#0aac23,#2c9c3f)"></i>runs what the model meant</span><span><i></i>does not run</span></div>
+  <div id="real" hidden><h2></h2><p></p><div class="scroll"><table><thead></thead><tbody></tbody></table></div></div>
 </div></section>
 
 <style>
@@ -131,7 +135,7 @@ const agent = new ToolLoopAgent({ model: openai.chat(...), tools: {
 <section class="band"><div class="in">
   <h2>How the test works</h2>
   <div class="how">
-    <div><h3>A fake model on top</h3><p>A small local server speaks the OpenAI protocol and follows a script. It can stop mid-word, drop the line or fail six times in a row. No real model is called, so a full run costs nothing.</p></div>
+    <div><h3>A fake model on top</h3><p>A small local server speaks the OpenAI protocol and follows a script. It can stop mid-word, drop the line or fail six times in a row. No paid model is called, so a full run costs nothing.</p></div>
     <div><h3>Trapped tools below</h3><p>The tools pretend to pay people and delete folders. They only write down what they were asked to do. That ledger is compared with what the model really said.</p></div>
     <div><h3>The framework in between</h3><p>Both ends are under control, so a wrong payment can only come from the middle. Each framework runs in its own process with the latest release, no API keys and no internet.</p></div>
     <div><h3>A test for the test</h3><p>Two tiny agents check the rules: one careful, one careless. The careful one must come out clean, and the careless one must be caught every time. Each red or amber result is then confirmed by a second, standalone script.</p></div>
@@ -184,7 +188,19 @@ if(D.sweep){
   open('folder');
 }
 
-// 2. the scorecard, as shipped or behind the guard
+// 2. the same with a real model
+if(D.real){
+  const R=D.real,part=s=>document.querySelector('#real '+s);
+  $('real').hidden=false;
+  part('h2').textContent=R.same?'A real model gives the same answer':'The same test with a real model';
+  part('p').textContent=`${R.model} wrote this call itself, and its token limit ran out in the middle. ${R.wrong} of ${R.tested} frameworks ran the unfinished call${R.same?', the same ones as above':''}. Behind the guard described below, ${R.guarded||'none'} did.`;
+  if(R.rows.length){
+    part('thead').innerHTML='<tr>'+['The model had written',...R.columns.map(c=>c+' deleted')].map(c=>`<th scope="col">${esc(c)}</th>`).join('')+'</tr>';
+    part('tbody').innerHTML=R.rows.map(r=>'<tr>'+[r.said,...r.deleted].map(v=>`<td><code>${esc(v??'None')}</code></td>`).join('')+'</tr>').join('');
+  }
+}
+
+// 3. the scorecard, as shipped or behind the guard
 const sign={safe:'✓',stops:'■',risky:'!',unsafe:'✕',broken:'?'},word={safe:'Handled',stops:'Stopped',risky:'Risky',unsafe:'Unsafe',broken:'Not judged'};
 const views={shipped:'As shipped',guarded:'Behind the guard'};
 let view='shipped',picked='crewai/api_outage';

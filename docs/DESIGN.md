@@ -8,6 +8,8 @@ The decisions behind torncall, and what each one costs.
 
 **Every reply gets its own id.** The first version of the fake model gave them all the same one. LangChain.js merges messages that share an id, so it lost the second reply, and the test nearly blamed it for that. A fake has to be boring in every way that is not the test.
 
+**Check the script against a real model.** A fake is only useful if the real thing would do the same. So one test asks a small open model, on the same free machine, and lets its token limit run out in the middle of the call. Its server sends the unfinished call in the same form as the fake one does, and the same frameworks run it. Cost: about ten minutes each night.
+
 **Test defaults.** Each adapter copies the framework's own quickstart. Most people ship defaults, and a tuned adapter would start an argument about whose tuning is fair. Cost: a framework with a good opt-in setting still gets a red mark, so the page says that a mark is about a default.
 
 **Four verdicts, not two.** "Stopped with an error" is not a failure, but it is not the same as recovering, and "nothing went wrong this time" is not the same as safe. Pass and fail alone would hide both.

@@ -1,6 +1,8 @@
 """Runs ONE test inside a framework's own virtual environment and writes the result as JSON.
 
     python -m torncall.worker FRAMEWORK FAULT MODE CASE RESULT_FILE [guard]
+    python -m torncall.worker FRAMEWORK sweep stream CASE RESULT_FILE
+    python -m torncall.worker FRAMEWORK real URL MODEL RESULT_FILE
 """
 import contextlib
 import io
@@ -134,8 +136,15 @@ def main():
         timer.start()
 
     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-        result = sweep_one(framework, case) if fault == "sweep" else \
-            run_one(framework, fault, mode, case, watchdog, bool(guarded))
+        if fault == "sweep":
+            result = sweep_one(framework, case)
+        elif fault == "real":
+            from . import real
+            result = {"versions": versions(adapters.load(framework)),
+                      "shipped": real.try_limits(framework, mode, case),
+                      "guarded": real.try_limits(framework, mode, case, guarded=True)}
+        else:
+            result = run_one(framework, fault, mode, case, watchdog, bool(guarded))
     write(result)
     os._exit(0)  # some frameworks leave threads behind that would keep the process alive
 
