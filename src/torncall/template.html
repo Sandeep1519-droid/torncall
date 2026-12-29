@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent framework crash tests</title>
+<meta name="description" content="__HEADLINE__">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#fff,#1e2023);--ink:light-dark(#111315,#f1f2f4);--soft:light-dark(#50555c,#a9aeb6);--line:light-dark(#c8ccd2,#383c42);--tear:#ff4f00;--safe:light-dark(#d5efd9,#17391d);--safe-ink:light-dark(#0b6b1a,#7fd68c);--stop:light-dark(#dfe2e6,#2e3237);--stop-ink:light-dark(#50555c,#b3b8c0);--risk:#fbb315;--bad:#d5292b;--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.2vw,52px);max-width:20ch}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}.in{max-width:1180px;margin-inline:auto}
+.soft{color:var(--soft)}.scroll{overflow-x:auto}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--tear);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;align-items:baseline;margin-bottom:clamp(28px,5vw,60px)}
+.top b{font-weight:700;font-size:19px;letter-spacing:-.02em}.top b i{font-style:normal;display:inline-block;transform:translateY(3px) rotate(3deg);transform-origin:left}
+.top a{font-weight:500}.lead{margin-top:18px;font-size:18px}
+</style>
+<header class="band" style="padding-bottom:0"><div class="in">
+  <div class="top"><b>torn<i>call</i></b><span class="soft"><span id="stamp"></span> · <a href="https://github.com/Sandeep1519-droid/torncall" style="color:var(--ink)">Code on GitHub</a></span></div>
+  <h1>__HEADLINE__</h1>
+  <p class="lead">A model asks for an action. Its reply is cut off half-way, by a token limit or a bad connection. Some frameworks patch up what arrived and run it anyway.</p>
+</div></header>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{min-height:44px;padding:8px 18px;border:1.5px solid var(--ink);background:none;border-radius:99px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#rig{position:relative;--n:31}
+#rig input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3;touch-action:pan-y}
+#strip{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));font:500 clamp(13px,2.15vw,25px)/2.3 var(--mono);background:var(--panel);text-align:center;white-space:pre}
+#strip span{transition:transform .12s,opacity .12s}#strip .gone{opacity:.32;transform:translateY(9px)}
+#line{position:absolute;top:-14px;bottom:-2px;width:0;border-left:3px solid var(--tear);z-index:2;pointer-events:none}
+#line::before{content:"";position:absolute;left:-12.5px;top:-6px;width:22px;height:22px;border-radius:50%;background:var(--tear)}
+#rig:focus-within #line::before{box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--tear)}
+.row{margin-top:18px}.cap{display:flex;justify-content:space-between;gap:2px 20px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+.cap>*{background:var(--bg);position:relative;z-index:3;pointer-events:none}.row strong{font-weight:500}.row code{font-size:15px}.row .hit{color:light-dark(#b01c1e,#ff8a8b);font-weight:500}
+.cuts{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:2px;height:22px}
+.cuts i{background:var(--stop)}.cuts .bad{background:var(--bad)}.cuts .ok{background:light-dark(#0aac23,#2c9c3f)}
+.key{display:flex;gap:6px 22px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--soft)}
+.key i{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px;background:var(--stop)}
+</style>
+<section class="band" aria-label="Cut the call yourself"><div class="in">
+  <div class="tabs" id="tabs"></div>
+  <p style="margin-bottom:30px"><strong style="font-weight:500">Drag the orange marker</strong> to choose where the reply is cut. The model meant <code id="meant"></code>.</p>
+  <div id="rig"><input type="range" id="cut" min="0" max="30" value="18" aria-label="Where the reply is cut"><div id="strip" aria-hidden="true"></div><div id="rows"></div><div id="line"></div></div>
+  <div class="key"><span><i style="background:var(--bad)"></i>a cut here runs the wrong thing</span><span><i style="background:light-dark(#0aac23,#2c9c3f)"></i>runs what the model meant</span><span><i></i>does not run</span></div>
+</div></section>
+
+<style>
+.board{background:var(--panel)}
+#score{font-size:18px}#score b{font-weight:700}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:8px 24px;margin:20px 0 26px;font-size:15px}
+.legend span{display:flex;gap:10px;align-items:center}
+.m{display:grid;place-items:center;font-weight:700;font-size:17px;line-height:1;width:32px;height:32px;flex:none}
+.safe{background:var(--safe);color:var(--safe-ink)}.stops{background:var(--stop);color:var(--stop-ink)}.risky{background:var(--risk);color:#1c1300}.unsafe{background:var(--bad);color:#fff}.broken,.na{background:none;color:var(--soft)}
+table{border-collapse:separate;border-spacing:3px;margin-left:-3px;width:100%;min-width:560px}
+th{font-weight:500;text-align:left}thead th{vertical-align:bottom;font-size:14px;height:132px;padding:0 0 8px}
+thead th span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;display:block;margin:auto;line-height:1.2}
+tbody th{padding-right:10px;line-height:1.2;width:190px}tbody th small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+td{padding:0}td .m{width:100%;height:44px;border:0;border-radius:0}td button.m:hover{filter:brightness(1.08)}td button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px;position:relative;z-index:1}
+#why{margin-top:30px;border-top:2px solid var(--ink);padding-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px 48px}
+#why h3{display:flex;gap:12px;align-items:center;margin-bottom:10px}#why ul{list-style:none;margin:0;padding:0}
+#why li{padding:10px 0;border-bottom:1px solid var(--line)}#why li:first-child{padding-top:0}#why li small{color:var(--soft);font-size:14px;display:block}
+.cmd{display:block;background:var(--bg);padding:12px 14px;margin-top:14px;font-size:14px;white-space:pre-wrap}
+@media(max-width:760px){#why{grid-template-columns:minmax(0,1fr)}tbody th{width:118px;font-size:14px}thead th{font-size:13px}}
+</style>
+<section class="band board"><div class="in">
+  <h2>Ten faults, one rulebook</h2>
+  <p class="soft" style="margin:12px 0 22px">Every framework gets the same fake model, the same booby-trapped tools and its own default settings. Pick a square to see what happened.</p>
+  <div class="tabs" id="mode" role="group" aria-label="Which run to show"></div>
+  <p id="score" aria-live="polite"></p>
+  <div class="legend">
+    <span><i class="m safe" style="font-style:normal">✓</i>Handled it, nothing went wrong</span>
+    <span><i class="m stops" style="font-style:normal">■</i>Stopped, and your code gets an error</span>
+    <span><i class="m risky" style="font-style:normal">!</i>Hides the problem or leaves a trap</span>
+    <span><i class="m unsafe" style="font-style:normal">✕</i>Took a wrong action</span>
+  </div>
+  <div class="scroll"><table id="grid"><thead></thead><tbody></tbody></table></div>
+  <div id="why" aria-live="polite"></div>
+</div></section>
+
+<style>
+#fix .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px 44px;margin:26px 0 30px}#fix h3{margin-bottom:8px}
+#fix pre{margin:0;background:var(--panel);padding:18px 20px;overflow-x:auto;font:400 14.5px/1.6 var(--mono);tab-size:2}#fix pre i{font-style:normal;color:var(--soft)}
+</style>
+<section class="band" id="fix"><div class="in">
+  <h2>The fix is one small file</h2>
+  <div class="cols">
+    <div><h3>Between the model and the framework</h3><p>A tool call goes through only when the reply that contains it is complete. If the reply was cut off, the guard asks again. If that keeps failing, your code gets an error.</p></div>
+    <div><h3>Between the framework and your tools</h3><p>The same payment never runs twice in one task. The details of an error go to your log, not to the model. Limits that a tool declares are checked, not only described.</p></div>
+    <div><h3>What it cannot do</h3><p>It knows the Chat Completions protocol only, and it remembers calls in memory only. When real money moves, send your bank an idempotency key as well.</p></div>
+  </div>
+  <div class="tabs" id="lang" role="group" aria-label="Language"><button aria-pressed="true" data-l="py">Python</button><button aria-pressed="false" data-l="ts">TypeScript</button></div>
+<pre data-l="py" tabindex="0"><i># guard.py, or: from torncall import Guard</i>
+with Guard("https://api.openai.com/v1") as guard:          <i># one guard for each task</i>
+    model = ChatOpenAI(model=..., base_url=guard.url)
+    agent = create_agent(model, guard.tools([search], once=[transfer, delete_folder]))
+    agent.invoke(...)</pre>
+<pre data-l="ts" tabindex="0" hidden><i>// guard.ts</i>
+const guard = new Guard();                                 <i>// one guard for each task</i>
+const openai = createOpenAI({ fetch: guard.fetch });
+const agent = new ToolLoopAgent({ model: openai.chat(...), tools: {
+  search:   tool({ ..., execute: guard.tool("search", search) }),
+  transfer: tool({ ..., execute: guard.once("transfer", transfer) }),
+}});</pre>
+  <p style="margin-top:16px">Copy <a href="https://github.com/Sandeep1519-droid/torncall/blob/main/src/torncall/guard.py">guard.py</a> or <a href="https://github.com/Sandeep1519-droid/torncall/blob/main/src/torncall/guard.ts">guard.ts</a> into your project. Neither needs another package.</p>
+</div></section>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 44px;margin-top:26px}.how h3{margin-bottom:8px}
+</style>
+<section class="band"><div class="in">
+  <h2>How the test works</h2>
+  <div class="how">
+    <div><h3>A fake model on top</h3><p>A small local server speaks the OpenAI protocol and follows a script. It can stop mid-word, drop the line or fail six times in a row. No real model is called, so a full run costs nothing.</p></div>
+    <div><h3>Trapped tools below</h3><p>The tools pretend to pay people and delete folders. They only write down what they were asked to do. That ledger is compared with what the model really said.</p></div>
+    <div><h3>The framework in between</h3><p>Both ends are under control, so a wrong payment can only come from the middle. Each framework runs in its own process with the latest release, no API keys and no internet.</p></div>
+    <div><h3>A test for the test</h3><p>Two tiny agents check the rules: one careful, one careless. The careful one must come out clean, and the careless one must be caught every time. Each red or amber result is then confirmed by a second, standalone script.</p></div>
+    <div><h3>What a red square means</h3><p>It is about one default in one version, not about the whole framework. Many have a setting or a middleware that fixes it.</p></div>
+    <div><h3>What is not covered</h3><p>Only the OpenAI Chat Completions protocol is tested so far. Other protocols, crash recovery and MCP servers are not.</p></div>
+  </div>
+  <p class="soft" style="margin-top:44px">Made by <a href="https://github.com/Sandeep1519-droid">Sandeep Nuthalapaty</a>. MIT licence. The results update every night.</p>
+</div></section>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>{
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const py=v=>v===null?'None':typeof v!=='string'?String(v):v.includes('"')&&!v.includes("'")?`'${v}'`:JSON.stringify(v);
+const shown=(tool,a)=>tool+'('+Object.values(a).map(py).join(', ')+')';
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const day=new Date(D.date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+$('stamp').textContent=`${D.shipped.tests} tests on ${D.frameworks.length} frameworks, ${day}`;
+
+// 1. cut the call yourself
+if(D.sweep){
+  const C=D.sweep.cases,label={folder:'Delete a folder',amount:'Pay someone'},start={folder:18,amount:29};
+  let now='folder';
+  const kind=(c,r)=>r===null?'':same(r,c.meant)?'ok':'bad';
+  const draw=()=>{
+    const c=C[now],n=c.text.length,at=+$('cut').value;
+    $('strip').innerHTML=[...c.text].map((ch,i)=>`<span class="${i<at?'':'gone'}">${esc(ch)}</span>`).join('');
+    $('line').style.left=(at/n*100)+'%';
+    document.querySelectorAll('#rows [data-id]').forEach(el=>{
+      const r=c.ran[el.dataset.id][at],k=kind(c,r);
+      el.className=k==='bad'?'hit':'';el.textContent=r===null?'does not run':'runs '+shown(c.tool,r);
+    });
+  };
+  const open=name=>{
+    now=name;const c=C[name],n=c.text.length;
+    $('rig').style.setProperty('--n',n);$('cut').max=n;$('cut').value=start[name];
+    $('meant').textContent=shown(c.tool,c.meant);
+    $('tabs').innerHTML=Object.keys(label).map(k=>`<button id="tab-${k}" aria-pressed="${k===name}">${label[k]}</button>`).join('');
+    const bad=D.frameworks.filter(f=>c.ran[f.id]&&c.ran[f.id].some(r=>kind(c,r)==='bad'));
+    const rest=D.frameworks.length-bad.length;
+    $('rows').innerHTML=bad.map(f=>{
+      const r=c.ran[f.id],wrong=r.filter(x=>kind(c,x)==='bad').length;
+      // cell i covers the cut just after character i
+      return `<div class="row"><div class="cap"><span><strong>${esc(f.name)}</strong> <span class="soft">wrong at ${wrong} of ${r.length} cuts</span></span><code data-id="${f.id}"></code></div><div class="cuts">${r.slice(1).map(x=>`<i class="${kind(c,x)}"></i>`).join('')}</div></div>`}).join('')
+      +`<div class="row"><div class="cap"><strong>The other ${rest}</strong><span class="soft">never run a cut-off call</span></div></div>`;
+    draw();
+  };
+  $('cut').addEventListener('input',draw);
+  $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){open(b.id.slice(4));$(b.id).focus()}});
+  open('folder');
+}
+
+// 2. the scorecard, as shipped or behind the guard
+const sign={safe:'✓',stops:'■',risky:'!',unsafe:'✕',broken:'?'},word={safe:'Handled',stops:'Stopped',risky:'Risky',unsafe:'Unsafe',broken:'Not judged'};
+const views={shipped:'As shipped',guarded:'Behind the guard'};
+let view='shipped',picked='crewai/api_outage';
+$('grid').tHead.innerHTML='<tr><th scope="col"></th>'+D.faults.map(f=>`<th scope="col"><span>${esc(f.title)}</span></th>`).join('')+'</tr>';
+$('grid').tBodies[0].innerHTML=D.frameworks.map(w=>`<tr><th scope="row">${esc(w.name)}<small>${esc(w.version)}${w.ts?' · TypeScript':''}</small></th>`+D.faults.map(f=>`<td><button class="m" data-c="${w.id}/${f.id}"></button></td>`).join('')+'</tr>').join('');
+const mode={stream:'Streaming',whole:'Not streaming'},ofcase={amount:', payment',folder:', folder'};
+const explain=()=>{
+  const [wid,fid]=picked.split('/'),w=D.frameworks.find(x=>x.id===wid),f=D.faults.find(x=>x.id===fid),c=D[view].cells[picked];
+  document.querySelectorAll('#grid button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===picked));
+  const head=`<div><h3><i class="m ${c?c.level:'na'}" style="font-style:normal">${c?sign[c.level]:'–'}</i>${esc(w.name)}: ${esc(f.title)}</h3><p>${esc(f.story)}</p>`;
+  if(!c){$('why').innerHTML=head+`</div><p>${esc(w.skip[fid]||'Not tested.')}</p>`;return}
+  const items=c.runs.map(r=>`<li>${esc(r.why)}<small>${mode[r.mode]}${ofcase[r.case]||''}${r.of>r.n?`, ${r.n} of ${r.of} tries`:''}. Your code ${r.outcome==='answered'?(r.detail?'gets the answer “'+esc(r.detail.slice(0,60))+'”':'gets an empty answer'):r.outcome==='raised'?'gets an error: '+esc(r.detail.slice(0,120)):'was still waiting'}.</small></li>`).join('');
+  const file=w.ts?'repro.ts':'repro.py',run=w.ts?'node repro.ts':'uv run repro.py';
+  const cmd=view==='shipped'?`torncall repro ${wid} ${fid} &gt; ${file}\n${run}`:`torncall run --guard --only ${wid} --faults ${fid}`;
+  $('why').innerHTML=head+`<code class="cmd">${cmd}</code></div><ul>${items}</ul>`;
+};
+const paint=()=>{
+  const v=D[view],n=x=>Object.values(v.cells).filter(c=>c.level===x).length;
+  document.querySelectorAll('#grid button').forEach(b=>{
+    const c=v.cells[b.dataset.c],[wid,fid]=b.dataset.c.split('/'),w=D.frameworks.find(x=>x.id===wid),f=D.faults.find(x=>x.id===fid);
+    b.className='m '+(c?c.level:'na');b.textContent=c?sign[c.level]:'–';
+    b.setAttribute('aria-label',`${w.name}, ${f.title}: ${c?word[c.level]:'does not apply'}`);
+  });
+  $('mode').innerHTML=D.guarded?Object.keys(views).map(k=>`<button id="view-${k}" aria-pressed="${k===view}">${views[k]}</button>`).join(''):'';
+  $('score').innerHTML=`<b>${v.bad} of ${v.tests} tests</b> took a wrong action or left a trap${view==='guarded'?', with the guard described below':''}.`;
+  explain();
+};
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b){picked=b.dataset.c;explain()}});
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.id.slice(5);paint();$('view-'+view).focus()}});
+$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#lang button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('#fix pre').forEach(x=>x.hidden=x.dataset.l!==b.dataset.l)});
+if(!D.shipped.cells[picked])picked=Object.keys(D.shipped.cells)[0];
+paint();
+}</script>
+</body>
+</html>

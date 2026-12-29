@@ -1,0 +1,81 @@
+name: nightly crash test
+on:
+  schedule:
+    - cron: "23 20 * * *"   # 20:23 UTC, which is 01:53 in India
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: nightly
+
+jobs:
+  # Installs and runs other people's newest releases, so it may only read.
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: uv sync --locked
+      - run: uv run torncall setup
+      - run: uv run torncall run
+      - run: uv run torncall verify
+      - run: uv run torncall run --guard
+      - run: uv run torncall sweep
+      - uses: actions/upload-artifact@v7
+        with:
+          name: results
+          path: results/
+
+  # May write to this repository, so it runs none of that code.
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked --no-dev
+      - run: cp results/latest.json results/guarded.json "$RUNNER_TEMP"
+      - uses: actions/download-artifact@v8
+        with:
+          name: results
+          path: results/
+      - run: uv run --no-dev torncall report
+      - name: Open an issue if a square changed colour
+        run: |
+          uv run --no-dev torncall diff "$RUNNER_TEMP/latest.json" results/latest.json > "$RUNNER_TEMP/changes.txt"
+          uv run --no-dev torncall diff "$RUNNER_TEMP/guarded.json" results/guarded.json | sed 's/$/ (behind the guard)/' >> "$RUNNER_TEMP/changes.txt"
+          cat "$RUNNER_TEMP/changes.txt" >> "$GITHUB_STEP_SUMMARY"
+          if [ -s "$RUNNER_TEMP/changes.txt" ]; then
+            gh issue create --title "Results changed on $(date -u +%F)" --body-file "$RUNNER_TEMP/changes.txt"
+          fi
+      - name: Save the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results README.md site
+          git diff --cached --quiet || git commit -m "Nightly results"
+          git push
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: pages
+        uses: actions/deploy-pages@v5

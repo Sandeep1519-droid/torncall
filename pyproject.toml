@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "torncall"
+description = "Crash tests for AI agent frameworks: what do they do when the model's reply is cut off?"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dynamic = ["version"]
+dependencies = []  # on purpose: the core uses the standard library only
+keywords = ["agents", "llm", "testing", "fault-injection", "reliability"]
+
+[project.urls]
+Homepage = "https://sandeep1519-droid.github.io/torncall/"
+Repository = "https://github.com/Sandeep1519-droid/torncall"
+
+[project.scripts]
+torncall = "torncall.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.9", "pydantic>=2"]
+
+[tool.hatch.version]
+path = "src/torncall/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/torncall"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 125
+extend-exclude = [".torncall"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
