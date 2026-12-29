@@ -1,0 +1,13 @@
+name: tests on a Mac
+# Not on every push: GitHub does not always have a free Mac, and that would look like a failed test.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 3 * * 0"   # Sundays
+permissions:
+  contents: read
+jobs:
+  mac:
+    uses: ./.github/workflows/ci.yml
+    with:
+      os: macos-latest

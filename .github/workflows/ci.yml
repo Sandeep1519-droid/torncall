@@ -3,19 +3,20 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:   # mac.yml runs the same steps on a Mac
+    inputs:
+      os:
+        type: string
 permissions:
   contents: read
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ inputs.os || 'ubuntu-latest' }}
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { os: ubuntu-latest, python: "3.11" }
-          - { os: ubuntu-latest, python: "3.13" }
-          - { os: macos-latest, python: "3.13" }
+        python: ["3.11", "3.14"]
     steps:
       - uses: actions/checkout@v7
         with:
