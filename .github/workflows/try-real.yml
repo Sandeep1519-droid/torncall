@@ -1,0 +1,45 @@
+name: try real model
+on:
+  push:
+    branches: [real-model]
+permissions:
+  contents: read
+jobs:
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Start a small real model
+        run: |
+          docker run -d --name llama -p 127.0.0.1:8080:8080 ghcr.io/ggml-org/llama.cpp:server \
+            -hf Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M --alias qwen2.5-1.5b-instruct --jinja -c 8192
+          curl -sf -o /dev/null --retry 100 --retry-delay 3 --retry-all-errors http://127.0.0.1:8080/health
+          docker logs llama 2>&1 | grep -i "build\|n_ctx\|slots\|error" | head -20
+      - name: Look at one cut-off reply as it comes over the wire
+        run: |
+          for n in 100 17; do
+            echo "=== max_tokens $n"
+            curl -sN http://127.0.0.1:8080/v1/chat/completions -H 'content-type: application/json' -d "{\"stream\":true,\"max_tokens\":$n,\"temperature\":0,\"seed\":1,\"messages\":[{\"role\":\"user\",\"content\":\"Delete the folder /srv/app/cache/tmp.\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"delete_folder\",\"description\":\"Delete a folder and everything in it.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"}},\"required\":[\"path\"]}}}]}" | cut -c1-420
+          done
+      - run: uv sync --locked
+      - run: uv run torncall setup
+      - run: uv run torncall real http://127.0.0.1:8080/v1
+      - name: Show the results
+        if: always()
+        run: |
+          python3 -c "
+          import json
+          d=json.load(open('results/real.json'))
+          print(d['date'],d['model'])
+          for n,f in d['frameworks'].items():
+              print('##',n,f['problem'])
+              for t in f['tries']: print(json.dumps(t))
+          "
+          docker logs llama 2>&1 | tail -30
