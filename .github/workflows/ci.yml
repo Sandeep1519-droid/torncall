@@ -5,8 +5,8 @@ on:
   pull_request:
   workflow_call:   # mac.yml runs the same steps on a Mac
     inputs:
-      os:
-        type: string
+      os: { type: string }
+      pythons: { type: string }
 permissions:
   contents: read
 jobs:
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.11", "3.14"]
+        python: ${{ fromJSON(inputs.pythons || '["3.11", "3.14"]') }}
     steps:
       - uses: actions/checkout@v7
         with:
