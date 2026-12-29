@@ -1,0 +1,3 @@
+# Written by torncall itself, so left out of GitHub's language count and folded in diffs
+site/index.html linguist-generated
+results/*.json linguist-generated
