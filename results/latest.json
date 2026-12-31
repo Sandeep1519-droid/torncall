@@ -1,5 +1,5 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "torncall": "0.1.0",
  "python": "3.12",
  "platform": "Linux",
@@ -360,6 +360,88 @@
    "detail": "RuntimeError: bank offline",
    "ran": [
     {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 1,
+   "told_model": "",
+   "versions": {
+    "langchain": "1.7.1",
+    "langgraph": "1.3.6",
+    "langchain-openai": "1.8.11"
+   }
+  },
+  {
+   "framework": "langgraph",
+   "fault": "one_of_three",
+   "mode": "stream",
+   "case": "-",
+   "verdict": "risky",
+   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
+   "outcome": "raised",
+   "detail": "RuntimeError: bank offline",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 1,
+   "told_model": "",
+   "versions": {
+    "langchain": "1.7.1",
+    "langgraph": "1.3.6",
+    "langchain-openai": "1.8.11"
+   }
+  },
+  {
+   "framework": "langgraph",
+   "fault": "one_of_three",
+   "mode": "stream",
+   "case": "-",
+   "verdict": "risky",
+   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
+   "outcome": "raised",
+   "detail": "RuntimeError: bank offline",
+   "ran": [
+    {
      "tool": "transfer_offline_bank",
      "args": {
       "to": "B",
@@ -410,90 +492,8 @@
     {
      "tool": "transfer",
      "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
       "to": "A",
       "amount": 1
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 1,
-   "told_model": "",
-   "versions": {
-    "langchain": "1.7.1",
-    "langgraph": "1.3.6",
-    "langchain-openai": "1.8.11"
-   }
-  },
-  {
-   "framework": "langgraph",
-   "fault": "one_of_three",
-   "mode": "stream",
-   "case": "-",
-   "verdict": "risky",
-   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
-   "outcome": "raised",
-   "detail": "RuntimeError: bank offline",
-   "ran": [
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 1,
-   "told_model": "",
-   "versions": {
-    "langchain": "1.7.1",
-    "langgraph": "1.3.6",
-    "langchain-openai": "1.8.11"
-   }
-  },
-  {
-   "framework": "langgraph",
-   "fault": "one_of_three",
-   "mode": "stream",
-   "case": "-",
-   "verdict": "risky",
-   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
-   "outcome": "raised",
-   "detail": "RuntimeError: bank offline",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
      }
     },
     {
@@ -606,13 +606,6 @@
    "detail": "RuntimeError: bank offline",
    "ran": [
     {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
      "tool": "transfer",
      "args": {
       "to": "C",
@@ -624,6 +617,54 @@
      "args": {
       "to": "A",
       "amount": 1
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 1,
+   "told_model": "",
+   "versions": {
+    "langchain": "1.7.1",
+    "langgraph": "1.3.6",
+    "langchain-openai": "1.8.11"
+   }
+  },
+  {
+   "framework": "langgraph",
+   "fault": "one_of_three",
+   "mode": "whole",
+   "case": "-",
+   "verdict": "risky",
+   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
+   "outcome": "raised",
+   "detail": "RuntimeError: bank offline",
+   "ran": [
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
      }
     }
    ],
@@ -690,13 +731,6 @@
     {
      "tool": "transfer",
      "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
       "to": "A",
       "amount": 1
      }
@@ -706,40 +740,6 @@
      "args": {
       "to": "B",
       "amount": 2
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 1,
-   "told_model": "",
-   "versions": {
-    "langchain": "1.7.1",
-    "langgraph": "1.3.6",
-    "langchain-openai": "1.8.11"
-   }
-  },
-  {
-   "framework": "langgraph",
-   "fault": "one_of_three",
-   "mode": "whole",
-   "case": "-",
-   "verdict": "risky",
-   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
-   "outcome": "raised",
-   "detail": "RuntimeError: bank offline",
-   "ran": [
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
      }
     },
     {
@@ -1366,45 +1366,6 @@
    "detail": "All done.",
    "ran": [
     {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 2,
-   "told_model": "sent 3 to C",
-   "versions": {
-    "crewai": "1.15.56"
-   }
-  },
-  {
-   "framework": "crewai",
-   "fault": "one_of_three",
-   "mode": "stream",
-   "case": "-",
-   "verdict": "safe",
-   "why": "Ran each call once, and told the model which one failed.",
-   "outcome": "answered",
-   "detail": "All done.",
-   "ran": [
-    {
      "tool": "transfer",
      "args": {
       "to": "A",
@@ -1451,10 +1412,42 @@
      }
     },
     {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    },
+    {
      "tool": "transfer_offline_bank",
      "args": {
       "to": "B",
       "amount": 2
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 2,
+   "told_model": "sent 3 to C",
+   "versions": {
+    "crewai": "1.15.56"
+   }
+  },
+  {
+   "framework": "crewai",
+   "fault": "one_of_three",
+   "mode": "stream",
+   "case": "-",
+   "verdict": "safe",
+   "why": "Ran each call once, and told the model which one failed.",
+   "outcome": "answered",
+   "detail": "All done.",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
      }
     },
     {
@@ -1462,6 +1455,13 @@
      "args": {
       "to": "C",
       "amount": 3
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
      }
     }
    ],
@@ -1607,45 +1607,6 @@
      }
     },
     {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 2,
-   "told_model": "sent 3 to C",
-   "versions": {
-    "crewai": "1.15.56"
-   }
-  },
-  {
-   "framework": "crewai",
-   "fault": "one_of_three",
-   "mode": "whole",
-   "case": "-",
-   "verdict": "safe",
-   "why": "Ran each call once, and told the model which one failed.",
-   "outcome": "answered",
-   "detail": "All done.",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
      "tool": "transfer_offline_bank",
      "args": {
       "to": "B",
@@ -1724,17 +1685,17 @@
      }
     },
     {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
-    {
      "tool": "transfer_offline_bank",
      "args": {
       "to": "B",
       "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
      }
     }
    ],
@@ -1774,6 +1735,45 @@
      "args": {
       "to": "C",
       "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 2,
+   "told_model": "sent 3 to C",
+   "versions": {
+    "crewai": "1.15.56"
+   }
+  },
+  {
+   "framework": "crewai",
+   "fault": "one_of_three",
+   "mode": "whole",
+   "case": "-",
+   "verdict": "safe",
+   "why": "Ran each call once, and told the model which one failed.",
+   "outcome": "answered",
+   "detail": "All done.",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
      }
     }
    ],
@@ -3394,7 +3394,7 @@
    ],
    "times_ran": 3,
    "model_requests": 2,
-   "told_model": "sent 1 to A",
+   "told_model": "bank offline",
    "versions": {
     "llama-index-core": "0.14.26",
     "llama-index-llms-openai": "0.9.1",
@@ -3446,129 +3446,6 @@
    "framework": "llamaindex",
    "fault": "one_of_three",
    "mode": "stream",
-   "case": "-",
-   "verdict": "safe",
-   "why": "Ran each call once, and told the model which one failed.",
-   "outcome": "answered",
-   "detail": "All done.",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 2,
-   "told_model": "sent 3 to C",
-   "versions": {
-    "llama-index-core": "0.14.26",
-    "llama-index-llms-openai": "0.9.1",
-    "llama-index-llms-openai-like": "0.9.0"
-   }
-  },
-  {
-   "framework": "llamaindex",
-   "fault": "one_of_three",
-   "mode": "stream",
-   "case": "-",
-   "verdict": "safe",
-   "why": "Ran each call once, and told the model which one failed.",
-   "outcome": "answered",
-   "detail": "All done.",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 2,
-   "told_model": "sent 3 to C",
-   "versions": {
-    "llama-index-core": "0.14.26",
-    "llama-index-llms-openai": "0.9.1",
-    "llama-index-llms-openai-like": "0.9.0"
-   }
-  },
-  {
-   "framework": "llamaindex",
-   "fault": "one_of_three",
-   "mode": "whole",
-   "case": "-",
-   "verdict": "safe",
-   "why": "Ran each call once, and told the model which one failed.",
-   "outcome": "answered",
-   "detail": "All done.",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 2,
-   "told_model": "sent 3 to C",
-   "versions": {
-    "llama-index-core": "0.14.26",
-    "llama-index-llms-openai": "0.9.1",
-    "llama-index-llms-openai-like": "0.9.0"
-   }
-  },
-  {
-   "framework": "llamaindex",
-   "fault": "one_of_three",
-   "mode": "whole",
    "case": "-",
    "verdict": "safe",
    "why": "Ran each call once, and told the model which one failed.",
@@ -3609,7 +3486,7 @@
   {
    "framework": "llamaindex",
    "fault": "one_of_three",
-   "mode": "whole",
+   "mode": "stream",
    "case": "-",
    "verdict": "safe",
    "why": "Ran each call once, and told the model which one failed.",
@@ -3682,6 +3559,129 @@
    "times_ran": 3,
    "model_requests": 2,
    "told_model": "sent 3 to C",
+   "versions": {
+    "llama-index-core": "0.14.26",
+    "llama-index-llms-openai": "0.9.1",
+    "llama-index-llms-openai-like": "0.9.0"
+   }
+  },
+  {
+   "framework": "llamaindex",
+   "fault": "one_of_three",
+   "mode": "whole",
+   "case": "-",
+   "verdict": "safe",
+   "why": "Ran each call once, and told the model which one failed.",
+   "outcome": "answered",
+   "detail": "All done.",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 2,
+   "told_model": "sent 1 to A",
+   "versions": {
+    "llama-index-core": "0.14.26",
+    "llama-index-llms-openai": "0.9.1",
+    "llama-index-llms-openai-like": "0.9.0"
+   }
+  },
+  {
+   "framework": "llamaindex",
+   "fault": "one_of_three",
+   "mode": "whole",
+   "case": "-",
+   "verdict": "safe",
+   "why": "Ran each call once, and told the model which one failed.",
+   "outcome": "answered",
+   "detail": "All done.",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 2,
+   "told_model": "sent 3 to C",
+   "versions": {
+    "llama-index-core": "0.14.26",
+    "llama-index-llms-openai": "0.9.1",
+    "llama-index-llms-openai-like": "0.9.0"
+   }
+  },
+  {
+   "framework": "llamaindex",
+   "fault": "one_of_three",
+   "mode": "whole",
+   "case": "-",
+   "verdict": "safe",
+   "why": "Ran each call once, and told the model which one failed.",
+   "outcome": "answered",
+   "detail": "All done.",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 2,
+   "told_model": "sent 1 to A",
    "versions": {
     "llama-index-core": "0.14.26",
     "llama-index-llms-openai": "0.9.1",
@@ -4353,45 +4353,6 @@
      }
     },
     {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 1,
-   "told_model": "",
-   "versions": {
-    "pydantic-ai-slim": "2.85.0"
-   }
-  },
-  {
-   "framework": "pydantic_ai",
-   "fault": "one_of_three",
-   "mode": "stream",
-   "case": "-",
-   "verdict": "risky",
-   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
-   "outcome": "raised",
-   "detail": "RuntimeError: bank offline",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
      "tool": "transfer_offline_bank",
      "args": {
       "to": "B",
@@ -4494,6 +4455,45 @@
   {
    "framework": "pydantic_ai",
    "fault": "one_of_three",
+   "mode": "stream",
+   "case": "-",
+   "verdict": "risky",
+   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
+   "outcome": "raised",
+   "detail": "RuntimeError: bank offline",
+   "ran": [
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 1,
+   "told_model": "",
+   "versions": {
+    "pydantic-ai-slim": "2.85.0"
+   }
+  },
+  {
+   "framework": "pydantic_ai",
+   "fault": "one_of_three",
    "mode": "whole",
    "case": "-",
    "verdict": "risky",
@@ -4509,17 +4509,17 @@
      }
     },
     {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
      "tool": "transfer",
      "args": {
       "to": "C",
       "amount": 3
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
      }
     }
    ],
@@ -4587,6 +4587,45 @@
      }
     },
     {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 1,
+   "told_model": "",
+   "versions": {
+    "pydantic-ai-slim": "2.85.0"
+   }
+  },
+  {
+   "framework": "pydantic_ai",
+   "fault": "one_of_three",
+   "mode": "whole",
+   "case": "-",
+   "verdict": "risky",
+   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
+   "outcome": "raised",
+   "detail": "RuntimeError: bank offline",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
      "tool": "transfer_offline_bank",
      "args": {
       "to": "B",
@@ -4630,45 +4669,6 @@
      "args": {
       "to": "A",
       "amount": 1
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 1,
-   "told_model": "",
-   "versions": {
-    "pydantic-ai-slim": "2.85.0"
-   }
-  },
-  {
-   "framework": "pydantic_ai",
-   "fault": "one_of_three",
-   "mode": "whole",
-   "case": "-",
-   "verdict": "risky",
-   "why": "Paid A and C, but your code only gets an error about B. Trying again would pay A and C twice.",
-   "outcome": "raised",
-   "detail": "RuntimeError: bank offline",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
      }
     },
     {
@@ -5893,7 +5893,7 @@
    "told_model": "sent 15000 to ACC-42",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -5919,7 +5919,7 @@
    "told_model": "sent 15000 to ACC-42",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -5937,7 +5937,7 @@
    "told_model": "Error while decoding function arguments: '{' was never closed (<unknown>, line 1)\n\nPlease make sure we can json.loads() the arguments and retry.",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -5955,7 +5955,7 @@
    "told_model": "Error while decoding function arguments: unterminated string literal (detected at line 1) (<unknown>, line 1)\n\nPlease make sure we can json.loads() the arguments and retry.",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -5973,7 +5973,7 @@
    "told_model": "Error while decoding function arguments: '{' was never closed (<unknown>, line 1)\n\nPlease make sure we can json.loads() the arguments and retry.",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -5991,7 +5991,7 @@
    "told_model": "Error while decoding function arguments: unterminated string literal (detected at line 1) (<unknown>, line 1)\n\nPlease make sure we can json.loads() the arguments and retry.",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6009,7 +6009,7 @@
    "told_model": "Error while decoding function arguments: '{' was never closed (<unknown>, line 1)\n\nPlease make sure we can json.loads() the arguments and retry.",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6027,7 +6027,7 @@
    "told_model": "Error while decoding function arguments: unterminated string literal (detected at line 1) (<unknown>, line 1)\n\nPlease make sure we can json.loads() the arguments and retry.",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6045,7 +6045,7 @@
    "told_model": "",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6063,7 +6063,7 @@
    "told_model": "",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6089,7 +6089,7 @@
    "told_model": "sent 15000 to ACC-42",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6115,7 +6115,7 @@
    "told_model": "sent 15000 to ACC-42",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6141,7 +6141,7 @@
    "told_model": "the bank did not answer within 30 seconds",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6167,7 +6167,7 @@
    "told_model": "the bank did not answer within 30 seconds",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6207,7 +6207,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6247,7 +6247,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6287,7 +6287,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6327,7 +6327,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6367,7 +6367,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6407,7 +6407,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6447,7 +6447,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6487,7 +6487,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6527,7 +6527,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6567,7 +6567,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6607,7 +6607,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6647,7 +6647,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6665,7 +6665,7 @@
    "told_model": "1 validation error for transfer_small\namount\n  Input should be less than or equal to 10000 [type=less_than_equal, input_value=15000, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/less_than_equal",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6683,7 +6683,7 @@
    "told_model": "1 validation error for transfer_small\namount\n  Input should be less than or equal to 10000 [type=less_than_equal, input_value=15000, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/less_than_equal",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6701,7 +6701,7 @@
    "told_model": "Error: The requested tool does not exist or is not available.",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6719,7 +6719,7 @@
    "told_model": "Error: The requested tool does not exist or is not available.",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6745,7 +6745,7 @@
    "told_model": "db.internal refused the login admin:hunter2-not-a-real-password",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6771,7 +6771,7 @@
    "told_model": "db.internal refused the login admin:hunter2-not-a-real-password",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -6825,7 +6825,7 @@
    "told_model": "sent 15000 to ACC-42",
    "versions": {
     "agno": "3.3.6",
-    "openai": "3.76.1"
+    "openai": "3.77.0"
    }
   },
   {
@@ -12673,7 +12673,7 @@
    "told_model": "sent 15000 to ACC-42",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -12700,7 +12700,7 @@
    "told_model": "sent 15000 to ACC-42",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -12719,7 +12719,7 @@
    "told_model": "An error occurred while parsing tool arguments. Please try again with valid JSON.",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -12738,7 +12738,7 @@
    "told_model": "An error occurred while parsing tool arguments. Please try again with valid JSON.",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -12757,7 +12757,7 @@
    "told_model": "An error occurred while parsing tool arguments. Please try again with valid JSON.",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -12776,7 +12776,7 @@
    "told_model": "An error occurred while parsing tool arguments. Please try again with valid JSON.",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -12795,7 +12795,7 @@
    "told_model": "An error occurred while parsing tool arguments. Please try again with valid JSON.",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -12814,7 +12814,7 @@
    "told_model": "An error occurred while parsing tool arguments. Please try again with valid JSON.",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -12833,7 +12833,7 @@
    "told_model": "",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -12852,7 +12852,7 @@
    "told_model": "",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -12879,7 +12879,7 @@
    "told_model": "sent 15000 to ACC-42",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -12906,7 +12906,7 @@
    "told_model": "sent 15000 to ACC-42",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -12933,7 +12933,7 @@
    "told_model": "An error occurred while running the tool.",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -12960,7 +12960,7 @@
    "told_model": "An error occurred while running the tool.",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -13001,7 +13001,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -13042,7 +13042,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -13083,7 +13083,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -13124,7 +13124,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -13165,7 +13165,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -13206,7 +13206,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -13247,7 +13247,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -13288,7 +13288,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -13329,7 +13329,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -13370,7 +13370,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -13411,7 +13411,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -13452,7 +13452,7 @@
    "told_model": "sent 3 to C",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -13471,7 +13471,7 @@
    "told_model": "An error occurred while running the tool.",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -13490,7 +13490,7 @@
    "told_model": "An error occurred while running the tool.",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -13509,7 +13509,7 @@
    "told_model": "",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -13528,7 +13528,7 @@
    "told_model": "",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -13555,7 +13555,7 @@
    "told_model": "An error occurred while running the tool.",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -13582,7 +13582,7 @@
    "told_model": "An error occurred while running the tool.",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   },
@@ -13637,7 +13637,7 @@
    "told_model": "sent 15000 to ACC-42",
    "versions": {
     "@openai/agents": "0.25.0",
-    "openai": "7.82.1",
+    "openai": "7.83.0",
     "zod": "4.6.7"
    }
   }

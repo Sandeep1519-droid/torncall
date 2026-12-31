@@ -16,7 +16,7 @@ torncall puts each framework between a fake model and booby-trapped tools, break
 ## Latest results
 
 <!-- results:start -->
-**4 of 14 agent frameworks run a tool call the model never finished.** 89 of 460 tests took a wrong action or left a trap. Run on 2026-12-30.
+**4 of 14 agent frameworks run a tool call the model never finished.** 89 of 460 tests took a wrong action or left a trap. Run on 2026-12-31.
 
 | Framework | Version | Token limit | Early close | Dropped line | API outage | Tool timeout | One of three fails | Over the limit | Unknown tool | Password in error | Runaway loop |
 | --- | --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
@@ -75,7 +75,7 @@ The frameworks are real. The model is a script, and the tools only write down wh
 Is the script realistic? To find out, a small open model was asked to delete `/srv/app/cache/tmp`, and its token limit ran out in the middle of the call. A proxy sets that limit, one token higher each time, and passes the model's reply on untouched.
 
 <!-- real:start -->
-**4 of 14 frameworks ran the unfinished call, the same ones as in the table above.** Behind the guard, none did. Run on 2026-12-30 with Qwen2.5-1.5B-Instruct.
+**4 of 14 frameworks ran the unfinished call, the same ones as in the table above.** Behind the guard, none did. Run on 2026-12-31 with Qwen2.5-1.5B-Instruct.
 
 | The model had written | LangChain / LangGraph and LangChain.js deleted | LlamaIndex deleted | smolagents deleted |
 | --- | --- | --- | --- |
