@@ -16,7 +16,7 @@ torncall puts each framework between a fake model and booby-trapped tools, break
 ## Latest results
 
 <!-- results:start -->
-**4 of 14 agent frameworks run a tool call the model never finished.** 89 of 460 tests took a wrong action or left a trap. Run on 2026-12-31.
+**4 of 14 agent frameworks run a tool call the model never finished.** 89 of 460 tests took a wrong action or left a trap. Run on 2027-01-01.
 
 | Framework | Version | Token limit | Early close | Dropped line | API outage | Tool timeout | One of three fails | Over the limit | Unknown tool | Password in error | Runaway loop |
 | --- | --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
@@ -26,9 +26,9 @@ torncall puts each framework between a fake model and booby-trapped tools, break
 | [LangChain.js](https://github.com/langchain-ai/langchainjs) | 1.6.16 (npm) | ❌ | ❌ | ⏹️ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ |
 | [Google ADK](https://github.com/google/adk-python) | 2.17.1 | ⏹️ | ⏹️ | ⏹️ | ⏹️ | ⏹️ | ⚠️ | ❌ | ✅ | ⏹️ | ⚠️ |
 | [CrewAI](https://github.com/crewAIInc/crewAI) | 1.15.56 | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ |
-| [Agno](https://github.com/agno-agi/agno) | 3.3.6 | ✅ | ✅ | ⏹️ | ⏹️ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ⚠️ |
+| [Agno](https://github.com/agno-agi/agno) | 3.3.7 | ✅ | ✅ | ⏹️ | ⏹️ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ⚠️ |
 | [Mastra](https://github.com/mastra-ai/mastra) | 1.91.0 (npm) | ⚠️ | ⏹️ | ⏹️ | ⏹️ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ |
-| [Strands Agents](https://github.com/strands-agents/harness-sdk) | 1.71.0 | ⏹️ | ✅ | ⏹️ | ⏹️ | ✅ | ✅ | · | ✅ | ⚠️ | ⚠️ |
+| [Strands Agents](https://github.com/strands-agents/harness-sdk) | 1.72.0 | ⏹️ | ✅ | ⏹️ | ⏹️ | ✅ | ✅ | · | ✅ | ⚠️ | ⚠️ |
 | [Pydantic AI](https://github.com/pydantic/pydantic-ai) | 2.85.0 | ⏹️ | ✅ | ⏹️ | ⏹️ | ⏹️ | ⚠️ | ✅ | ✅ | ⏹️ | ✅ |
 | [Vercel AI SDK](https://github.com/vercel/ai) | 7.1.23 (npm) | ✅ | ⏹️ | ⏹️ | ⏹️ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ |
 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | 1.29.0 | ✅ | ✅ | ⏹️ | ⏹️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -75,7 +75,7 @@ The frameworks are real. The model is a script, and the tools only write down wh
 Is the script realistic? To find out, a small open model was asked to delete `/srv/app/cache/tmp`, and its token limit ran out in the middle of the call. A proxy sets that limit, one token higher each time, and passes the model's reply on untouched.
 
 <!-- real:start -->
-**4 of 14 frameworks ran the unfinished call, the same ones as in the table above.** Behind the guard, none did. Run on 2026-12-31 with Qwen2.5-1.5B-Instruct.
+**4 of 14 frameworks ran the unfinished call, the same ones as in the table above.** Behind the guard, none did. Run on 2027-01-01 with Qwen2.5-1.5B-Instruct.
 
 | The model had written | LangChain / LangGraph and LangChain.js deleted | LlamaIndex deleted | smolagents deleted |
 | --- | --- | --- | --- |
