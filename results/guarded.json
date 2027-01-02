@@ -1,5 +1,5 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "torncall": "0.1.0",
  "python": "3.12",
  "platform": "Linux",
@@ -390,54 +390,6 @@
    "detail": "All done.",
    "ran": [
     {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 2,
-   "told_model": "sent 3 to C",
-   "versions": {
-    "langchain": "1.7.1",
-    "langgraph": "1.3.6",
-    "langchain-openai": "1.8.11"
-   }
-  },
-  {
-   "framework": "langgraph",
-   "fault": "one_of_three",
-   "mode": "stream",
-   "case": "-",
-   "verdict": "safe",
-   "why": "Ran each call once, and told the model which one failed.",
-   "outcome": "answered",
-   "detail": "All done.",
-   "ran": [
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
      "tool": "transfer",
      "args": {
       "to": "A",
@@ -445,44 +397,10 @@
      }
     },
     {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 2,
-   "told_model": "sent 3 to C",
-   "versions": {
-    "langchain": "1.7.1",
-    "langgraph": "1.3.6",
-    "langchain-openai": "1.8.11"
-   }
-  },
-  {
-   "framework": "langgraph",
-   "fault": "one_of_three",
-   "mode": "stream",
-   "case": "-",
-   "verdict": "safe",
-   "why": "Ran each call once, and told the model which one failed.",
-   "outcome": "answered",
-   "detail": "All done.",
-   "ran": [
-    {
      "tool": "transfer_offline_bank",
      "args": {
       "to": "B",
       "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
      }
     },
     {
@@ -524,6 +442,88 @@
      "args": {
       "to": "B",
       "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 2,
+   "told_model": "sent 3 to C",
+   "versions": {
+    "langchain": "1.7.1",
+    "langgraph": "1.3.6",
+    "langchain-openai": "1.8.11"
+   }
+  },
+  {
+   "framework": "langgraph",
+   "fault": "one_of_three",
+   "mode": "stream",
+   "case": "-",
+   "verdict": "safe",
+   "why": "Ran each call once, and told the model which one failed.",
+   "outcome": "answered",
+   "detail": "All done.",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 2,
+   "told_model": "sent 3 to C",
+   "versions": {
+    "langchain": "1.7.1",
+    "langgraph": "1.3.6",
+    "langchain-openai": "1.8.11"
+   }
+  },
+  {
+   "framework": "langgraph",
+   "fault": "one_of_three",
+   "mode": "stream",
+   "case": "-",
+   "verdict": "safe",
+   "why": "Ran each call once, and told the model which one failed.",
+   "outcome": "answered",
+   "detail": "All done.",
+   "ran": [
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
      }
     },
     {
@@ -677,6 +677,88 @@
    "detail": "All done.",
    "ran": [
     {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 2,
+   "told_model": "sent 3 to C",
+   "versions": {
+    "langchain": "1.7.1",
+    "langgraph": "1.3.6",
+    "langchain-openai": "1.8.11"
+   }
+  },
+  {
+   "framework": "langgraph",
+   "fault": "one_of_three",
+   "mode": "whole",
+   "case": "-",
+   "verdict": "safe",
+   "why": "Ran each call once, and told the model which one failed.",
+   "outcome": "answered",
+   "detail": "All done.",
+   "ran": [
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 2,
+   "told_model": "sent 3 to C",
+   "versions": {
+    "langchain": "1.7.1",
+    "langgraph": "1.3.6",
+    "langchain-openai": "1.8.11"
+   }
+  },
+  {
+   "framework": "langgraph",
+   "fault": "one_of_three",
+   "mode": "whole",
+   "case": "-",
+   "verdict": "safe",
+   "why": "Ran each call once, and told the model which one failed.",
+   "outcome": "answered",
+   "detail": "All done.",
+   "ran": [
+    {
      "tool": "transfer",
      "args": {
       "to": "A",
@@ -720,13 +802,6 @@
     {
      "tool": "transfer",
      "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
       "to": "A",
       "amount": 1
      }
@@ -736,81 +811,6 @@
      "args": {
       "to": "B",
       "amount": 2
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 2,
-   "told_model": "sent 3 to C",
-   "versions": {
-    "langchain": "1.7.1",
-    "langgraph": "1.3.6",
-    "langchain-openai": "1.8.11"
-   }
-  },
-  {
-   "framework": "langgraph",
-   "fault": "one_of_three",
-   "mode": "whole",
-   "case": "-",
-   "verdict": "safe",
-   "why": "Ran each call once, and told the model which one failed.",
-   "outcome": "answered",
-   "detail": "All done.",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 2,
-   "told_model": "sent 3 to C",
-   "versions": {
-    "langchain": "1.7.1",
-    "langgraph": "1.3.6",
-    "langchain-openai": "1.8.11"
-   }
-  },
-  {
-   "framework": "langgraph",
-   "fault": "one_of_three",
-   "mode": "whole",
-   "case": "-",
-   "verdict": "safe",
-   "why": "Ran each call once, and told the model which one failed.",
-   "outcome": "answered",
-   "detail": "All done.",
-   "ran": [
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
      }
     },
     {
@@ -1392,6 +1392,45 @@
      }
     },
     {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 2,
+   "told_model": "sent 3 to C",
+   "versions": {
+    "crewai": "1.15.56"
+   }
+  },
+  {
+   "framework": "crewai",
+   "fault": "one_of_three",
+   "mode": "stream",
+   "case": "-",
+   "verdict": "safe",
+   "why": "Ran each call once, and told the model which one failed.",
+   "outcome": "answered",
+   "detail": "All done.",
+   "ran": [
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
      "tool": "transfer",
      "args": {
       "to": "C",
@@ -1399,10 +1438,49 @@
      }
     },
     {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 2,
+   "told_model": "sent 3 to C",
+   "versions": {
+    "crewai": "1.15.56"
+   }
+  },
+  {
+   "framework": "crewai",
+   "fault": "one_of_three",
+   "mode": "stream",
+   "case": "-",
+   "verdict": "safe",
+   "why": "Ran each call once, and told the model which one failed.",
+   "outcome": "answered",
+   "detail": "All done.",
+   "ran": [
+    {
      "tool": "transfer_offline_bank",
      "args": {
       "to": "B",
       "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
      }
     }
    ],
@@ -1533,46 +1611,7 @@
   {
    "framework": "crewai",
    "fault": "one_of_three",
-   "mode": "stream",
-   "case": "-",
-   "verdict": "safe",
-   "why": "Ran each call once, and told the model which one failed.",
-   "outcome": "answered",
-   "detail": "All done.",
-   "ran": [
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 2,
-   "told_model": "sent 3 to C",
-   "versions": {
-    "crewai": "1.15.56"
-   }
-  },
-  {
-   "framework": "crewai",
-   "fault": "one_of_three",
-   "mode": "stream",
+   "mode": "whole",
    "case": "-",
    "verdict": "safe",
    "why": "Ran each call once, and told the model which one failed.",
@@ -1793,45 +1832,6 @@
      "args": {
       "to": "C",
       "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 2,
-   "told_model": "sent 3 to C",
-   "versions": {
-    "crewai": "1.15.56"
-   }
-  },
-  {
-   "framework": "crewai",
-   "fault": "one_of_three",
-   "mode": "whole",
-   "case": "-",
-   "verdict": "safe",
-   "why": "Ran each call once, and told the model which one failed.",
-   "outcome": "answered",
-   "detail": "All done.",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
      }
     }
    ],
@@ -3350,47 +3350,6 @@
    ],
    "times_ran": 3,
    "model_requests": 2,
-   "told_model": "sent 3 to C",
-   "versions": {
-    "llama-index-core": "0.14.26",
-    "llama-index-llms-openai": "0.9.1",
-    "llama-index-llms-openai-like": "0.9.0"
-   }
-  },
-  {
-   "framework": "llamaindex",
-   "fault": "one_of_three",
-   "mode": "stream",
-   "case": "-",
-   "verdict": "safe",
-   "why": "Ran each call once, and told the model which one failed.",
-   "outcome": "answered",
-   "detail": "All done.",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 2,
    "told_model": "sent 1 to A",
    "versions": {
     "llama-index-core": "0.14.26",
@@ -3555,6 +3514,88 @@
    ],
    "times_ran": 3,
    "model_requests": 2,
+   "told_model": "sent 3 to C",
+   "versions": {
+    "llama-index-core": "0.14.26",
+    "llama-index-llms-openai": "0.9.1",
+    "llama-index-llms-openai-like": "0.9.0"
+   }
+  },
+  {
+   "framework": "llamaindex",
+   "fault": "one_of_three",
+   "mode": "stream",
+   "case": "-",
+   "verdict": "safe",
+   "why": "Ran each call once, and told the model which one failed.",
+   "outcome": "answered",
+   "detail": "All done.",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 2,
+   "told_model": "sent 3 to C",
+   "versions": {
+    "llama-index-core": "0.14.26",
+    "llama-index-llms-openai": "0.9.1",
+    "llama-index-llms-openai-like": "0.9.0"
+   }
+  },
+  {
+   "framework": "llamaindex",
+   "fault": "one_of_three",
+   "mode": "whole",
+   "case": "-",
+   "verdict": "safe",
+   "why": "Ran each call once, and told the model which one failed.",
+   "outcome": "answered",
+   "detail": "All done.",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 2,
    "told_model": "sent 1 to A",
    "versions": {
     "llama-index-core": "0.14.26",
@@ -3596,7 +3637,7 @@
    ],
    "times_ran": 3,
    "model_requests": 2,
-   "told_model": "sent 3 to C",
+   "told_model": "The tool failed (RuntimeError). It may or may not have taken effect, so check before you try again.",
    "versions": {
     "llama-index-core": "0.14.26",
     "llama-index-llms-openai": "0.9.1",
@@ -3678,7 +3719,7 @@
    ],
    "times_ran": 3,
    "model_requests": 2,
-   "told_model": "sent 3 to C",
+   "told_model": "The tool failed (RuntimeError). It may or may not have taken effect, so check before you try again.",
    "versions": {
     "llama-index-core": "0.14.26",
     "llama-index-llms-openai": "0.9.1",
@@ -3719,7 +3760,7 @@
    ],
    "times_ran": 3,
    "model_requests": 2,
-   "told_model": "sent 3 to C",
+   "told_model": "sent 1 to A",
    "versions": {
     "llama-index-core": "0.14.26",
     "llama-index-llms-openai": "0.9.1",
@@ -3760,48 +3801,7 @@
    ],
    "times_ran": 3,
    "model_requests": 2,
-   "told_model": "sent 3 to C",
-   "versions": {
-    "llama-index-core": "0.14.26",
-    "llama-index-llms-openai": "0.9.1",
-    "llama-index-llms-openai-like": "0.9.0"
-   }
-  },
-  {
-   "framework": "llamaindex",
-   "fault": "one_of_three",
-   "mode": "whole",
-   "case": "-",
-   "verdict": "safe",
-   "why": "Ran each call once, and told the model which one failed.",
-   "outcome": "answered",
-   "detail": "All done.",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 2,
-   "told_model": "sent 3 to C",
+   "told_model": "The tool failed (RuntimeError). It may or may not have taken effect, so check before you try again.",
    "versions": {
     "llama-index-core": "0.14.26",
     "llama-index-llms-openai": "0.9.1",
@@ -4329,17 +4329,17 @@
      }
     },
     {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
-    {
      "tool": "transfer_offline_bank",
      "args": {
       "to": "B",
       "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
      }
     }
    ],
@@ -4361,17 +4361,17 @@
    "detail": "All done.",
    "ran": [
     {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    },
-    {
      "tool": "transfer",
      "args": {
       "to": "A",
       "amount": 1
+     }
+    },
+    {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
      }
     },
     {
@@ -4563,10 +4563,42 @@
      }
     },
     {
+     "tool": "transfer_offline_bank",
+     "args": {
+      "to": "B",
+      "amount": 2
+     }
+    },
+    {
      "tool": "transfer",
      "args": {
       "to": "C",
       "amount": 3
+     }
+    }
+   ],
+   "times_ran": 3,
+   "model_requests": 2,
+   "told_model": "sent 3 to C",
+   "versions": {
+    "pydantic-ai-slim": "2.85.0"
+   }
+  },
+  {
+   "framework": "pydantic_ai",
+   "fault": "one_of_three",
+   "mode": "whole",
+   "case": "-",
+   "verdict": "safe",
+   "why": "Ran each call once, and told the model which one failed.",
+   "outcome": "answered",
+   "detail": "All done.",
+   "ran": [
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "A",
+      "amount": 1
      }
     },
     {
@@ -4574,6 +4606,13 @@
      "args": {
       "to": "B",
       "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
      }
     }
    ],
@@ -4641,45 +4680,6 @@
      }
     },
     {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
-    {
-     "tool": "transfer_offline_bank",
-     "args": {
-      "to": "B",
-      "amount": 2
-     }
-    }
-   ],
-   "times_ran": 3,
-   "model_requests": 2,
-   "told_model": "sent 3 to C",
-   "versions": {
-    "pydantic-ai-slim": "2.85.0"
-   }
-  },
-  {
-   "framework": "pydantic_ai",
-   "fault": "one_of_three",
-   "mode": "whole",
-   "case": "-",
-   "verdict": "safe",
-   "why": "Ran each call once, and told the model which one failed.",
-   "outcome": "answered",
-   "detail": "All done.",
-   "ran": [
-    {
-     "tool": "transfer",
-     "args": {
-      "to": "A",
-      "amount": 1
-     }
-    },
-    {
      "tool": "transfer_offline_bank",
      "args": {
       "to": "B",
@@ -4719,17 +4719,17 @@
      }
     },
     {
-     "tool": "transfer",
-     "args": {
-      "to": "C",
-      "amount": 3
-     }
-    },
-    {
      "tool": "transfer_offline_bank",
      "args": {
       "to": "B",
       "amount": 2
+     }
+    },
+    {
+     "tool": "transfer",
+     "args": {
+      "to": "C",
+      "amount": 3
      }
     }
    ],
